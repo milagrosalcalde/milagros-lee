@@ -1,6 +1,7 @@
 // Trae la biblioteca de Hardcover y guarda libros y tapas en sitio/.
 import { readFile, writeFile, access } from 'node:fs/promises';
 import sharp from 'sharp';
+import { etiquetar } from './moods.mjs';
 
 const URL_API = process.env.HARDCOVER_URL || 'https://api.hardcover.app/v1/graphql';
 const token = (process.env.HARDCOVER_TOKEN || '').trim().replace(/^Bearer\s+/i, '');
@@ -21,14 +22,14 @@ const yo = Array.isArray(me) ? me[0]?.id : me?.id;
 const { user_books } = await pedir(`query ($u: Int!) {
   user_books(where: {user_id: {_eq: $u}, status_id: {_in: [1, 2, 3]}, privacy_setting_id: {_neq: 3}}, order_by: {date_added: desc}) {
     status_id rating review_raw review_has_spoilers date_added last_read_date
-    book { id title pages image { url } contributions { author { name } } }
+    book { id slug title pages cached_tags image { url } contributions { author { name } } }
     edition { title pages isbn_13 image { url } }
     user_book_reads(order_by: {id: desc}, limit: 1) { progress progress_pages started_at }
   }
 }`, { u: yo });
 if (!user_books?.length) { console.error('Hardcover no devolvió libros: no toco nada.'); process.exit(1); }
 
-const base = await leer('datos/goodreads.json'), moods = await leer('datos/moods.json'), stickers = await leer('datos/stickers.json'), alias = await leer('datos/alias.json');
+const base = await leer('datos/goodreads.json'), stickers = await leer('datos/stickers.json'), sinopsis = await leer('datos/sinopsis.json'), moods = await leer('datos/moods.json'), alias = await leer('datos/alias.json');
 const buscar = (o, t) => Object.entries(o).find(([k]) => !k.startsWith('_') && norm(k) === norm(t))?.[1];
 const libres = new Set(base), antes = new Map((await leer('sitio/libros.json').catch(() => [])).map(l => [l.id, l]));
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Buenos_Aires' }).format(new Date()).replaceAll('-', '/'), IMPORTADO = '2026/12/10';
@@ -42,8 +43,7 @@ for (const u of user_books) {
   const b = [...libres].find(x => isbn && x.n === isbn) || [...libres].find(x => titulos.some(t => norm(t) === norm(x.t)));
   if (b) libres.delete(b);
   const t = b?.t || titulos[0], p = b?.p || u.edition?.pages || u.book.pages || 0;
-  const m = [...(buscar(moods, t) ?? (b?.m || []).filter(k => !'kl'.includes(k)))].filter(k => 'dmcrpfa'.includes(k));
-  if (p > 0 && p <= 250) m.push('k'); else if (p >= 450) m.push('l');
+  const m = etiquetar(ali && !ali.tags ? null : u.book, buscar(moods, t));
   const l = { id: b?.id || 9e9 + u.book.id, t, a: u.book.contributions?.[0]?.author?.name || b?.a || '', p, r: +(u.rating || 0), d: u.status_id === 3 ? fecha(u.last_read_date) || b?.d || '' : '', e: b?.e || fecha(u.date_added), s: { 1: 'to-read', 2: 'currently-reading', 3: 'read' }[u.status_id], m };
   // u: último movimiento de un libro empezado. Los importados usan la fecha de Goodreads, porque Hardcover pone la del día de la importación.
   if (u.status_id === 2) {
@@ -52,6 +52,8 @@ for (const u of user_books) {
     const avanzo = a && (a.s !== l.s || (a.g != null && a.g !== l.g));
     l.u = avanzo ? hoy : [b && ini <= IMPORTADO ? b.e : ini || fecha(u.date_added), a?.u || ''].sort().at(-1);
   }
+  if (sinopsis[l.id] || buscar(sinopsis, t)) l.z = sinopsis[l.id] || buscar(sinopsis, t);
+  if (u.book.slug && !ali) l.h = u.book.slug;
   const w = limpiar(u.review_raw); if (w.length || b?.w) l.w = w.length ? w : b.w;
   if (u.review_has_spoilers || b?.x) l.x = 1;
   const v = buscar(stickers, t) || b?.v; if (v) l.v = v;
@@ -59,7 +61,7 @@ for (const u of user_books) {
   if (!b) console.log('Libro nuevo:', t);
   tapas.push([l, ali?.tapa === false ? null : u.edition?.image?.url || u.book.image?.url]);
 }
-for (const b of libres) { console.log('No está en Hardcover, queda el dato de Goodreads:', b.t); salida.push(b); }
+for (const b of libres) { console.log('No está en Hardcover, queda el dato de Goodreads:', b.t); salida.push(sinopsis[b.id] ? { ...b, z: sinopsis[b.id] } : b); }
 
 // El color más vivo de la tapa, para teñir la tarjeta y la ficha.
 async function color(f) {
