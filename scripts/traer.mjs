@@ -1,0 +1,68 @@
+// Trae la biblioteca de Hardcover y guarda libros y tapas en sitio/.
+import { readFile, writeFile, access } from 'node:fs/promises';
+import sharp from 'sharp';
+
+const URL_API = process.env.HARDCOVER_URL || 'https://api.hardcover.app/v1/graphql';
+const token = (process.env.HARDCOVER_TOKEN || '').trim().replace(/^Bearer\s+/i, '');
+if (!token) { console.error('Falta el secreto HARDCOVER_TOKEN.'); process.exit(1); }
+
+const leer = async f => JSON.parse(await readFile(f, 'utf8'));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+async function pedir(query, variables = {}) {
+  const r = await fetch(URL_API, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(60000) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.errors) throw new Error(`Hardcover respondió ${r.status}: ${JSON.stringify(j.errors || j).slice(0, 400)}`);
+  return j.data;
+}
+
+const { me } = await pedir('{ me { id } }');
+const yo = Array.isArray(me) ? me[0]?.id : me?.id;
+const { user_books } = await pedir(`query ($u: Int!) {
+  user_books(where: {user_id: {_eq: $u}, status_id: {_in: [1, 2, 3]}, privacy_setting_id: {_neq: 3}}, order_by: {date_added: desc}) {
+    status_id rating review_raw review_has_spoilers date_added last_read_date
+    book { id title pages image { url } contributions { author { name } } }
+    edition { title pages isbn_13 image { url } }
+  }
+}`, { u: yo });
+if (!user_books?.length) { console.error('Hardcover no devolvió libros: no toco nada.'); process.exit(1); }
+
+const base = await leer('datos/goodreads.json'), moods = await leer('datos/moods.json'), stickers = await leer('datos/stickers.json');
+const buscar = (o, t) => Object.entries(o).find(([k]) => !k.startsWith('_') && norm(k) === norm(t))?.[1];
+const libres = new Set(base);
+const fecha = d => d ? String(d).slice(0, 10).replaceAll('-', '/') : '';
+const limpiar = s => String(s || '').replace(/<\s*(br|\/p)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").split(/\n+/).map(x => x.trim()).filter(Boolean);
+
+const salida = [], tapas = [];
+for (const u of user_books) {
+  const isbn = u.edition?.isbn_13 || '', titulos = [u.edition?.title, u.book.title].filter(Boolean);
+  const b = [...libres].find(x => isbn && x.n === isbn) || [...libres].find(x => titulos.some(t => norm(t) === norm(x.t)));
+  if (b) libres.delete(b);
+  const t = b?.t || titulos[0], p = u.edition?.pages || u.book.pages || b?.p || 0;
+  const m = [...(buscar(moods, t) ?? (b?.m || []).filter(k => !'kl'.includes(k)))].filter(k => 'dmcrpfa'.includes(k));
+  if (p > 0 && p <= 250) m.push('k'); else if (p >= 450) m.push('l');
+  const l = { id: b?.id || 9e9 + u.book.id, t, a: u.book.contributions?.[0]?.author?.name || b?.a || '', p, r: +(u.rating || 0), d: u.status_id === 3 ? fecha(u.last_read_date) || b?.d || '' : '', e: b?.e || fecha(u.date_added), s: { 1: 'to-read', 2: 'currently-reading', 3: 'read' }[u.status_id], m };
+  const w = limpiar(u.review_raw); if (w.length || b?.w) l.w = w.length ? w : b.w;
+  if (u.review_has_spoilers || b?.x) l.x = 1;
+  const v = buscar(stickers, t) || b?.v; if (v) l.v = v;
+  salida.push(l);
+  if (!b) console.log('Libro nuevo:', t);
+  tapas.push([l, u.edition?.image?.url || u.book.image?.url]);
+}
+for (const b of libres) { console.log('No está en Hardcover, queda el dato de Goodreads:', b.t); salida.push(b); }
+
+let nuevas = 0, sin = 0;
+for (const [l, url] of tapas) {
+  const f = `tapas/${l.id}.webp`;
+  try {
+    if (!await access('sitio/' + f).then(() => 1, () => 0)) {
+      if (!url || !url.startsWith(process.env.HARDCOVER_URL ? 'http' : 'https://')) { sin++; continue; }
+      const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(r.status);
+      await sharp(Buffer.from(await r.arrayBuffer())).resize({ width: 480, withoutEnlargement: true }).webp({ quality: 80 }).toFile('sitio/' + f); nuevas++;
+    }
+    const { dominant: c } = await sharp('sitio/' + f).stats();
+    l.img = f; l.o = '#' + [c.r, c.g, c.b].map(x => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { sin++; console.log('Sin tapa:', l.t, e.message); }
+}
+await writeFile('sitio/libros.json', JSON.stringify(salida, null, 0).replaceAll('},{', '},\n{') + '\n');
+console.log(`${salida.length} libros, ${nuevas} tapas nuevas, ${sin} sin tapa.`);
