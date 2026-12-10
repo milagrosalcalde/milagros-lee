@@ -1,0 +1,1 @@
+{ "name": "milagros-lee", "private": true, "type": "module", "scripts": { "traer": "node scripts/traer.mjs" }, "dependencies": { "sharp": "^0.33.5" } }
