@@ -1,4 +1,17 @@
 {
-  "_ayuda": "Agregá libros nuevos: \"Título\": \"letras\". d desconfiar, m no dormir hoy, c no entres ahí, r algo rarísimo, p detective, f irme de acá, a derretirme",
-  "_ejemplo": "dm"
+  "_ayuda": "Tags a mano, sólo para libros sin moods o sin género en Hardcover. Géneros: d thriller, m terror, p policial, f fantasía, a romance, r ciencia ficción, j gótico, i histórico, c contemporáneo, g juvenil, v clásicos, h LGBTQ+, o no ficción. Moods: n uñas, w negro, t llorar, x reírme, q mimo, z aventura, y cabeza, e encariñarme, b odiarlos, s atar cabos, u aprender",
+  "Réplicas": "dn",
+  "Á(r)mame": "dn",
+  "Claroscuro: ¿Y si el final fuese el comienzo?": "dn",
+  "The Fire in the Glass": "fis",
+  "Lost Souls Meet Under a Full Moon": "ft",
+  "El misterio de la guía de ferrocarriles": "pvs",
+  "El misterio de Marie Rogêt": "pvs",
+  "La carta robada": "pvs",
+  "Los crimenes de la calle Morgue": "pvs",
+  "Deseo": "ou",
+  "The Anniversary": "d",
+  "Her Last Breath": "d",
+  "I Found Puppets Living In My Apartment Walls": "m",
+  "Knot My Type": "a"
 }
