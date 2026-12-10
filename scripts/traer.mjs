@@ -23,13 +23,15 @@ const { user_books } = await pedir(`query ($u: Int!) {
     status_id rating review_raw review_has_spoilers date_added last_read_date
     book { id title pages image { url } contributions { author { name } } }
     edition { title pages isbn_13 image { url } }
+    user_book_reads(order_by: {id: desc}, limit: 1) { progress progress_pages started_at }
   }
 }`, { u: yo });
 if (!user_books?.length) { console.error('Hardcover no devolvió libros: no toco nada.'); process.exit(1); }
 
 const base = await leer('datos/goodreads.json'), moods = await leer('datos/moods.json'), stickers = await leer('datos/stickers.json'), alias = await leer('datos/alias.json');
 const buscar = (o, t) => Object.entries(o).find(([k]) => !k.startsWith('_') && norm(k) === norm(t))?.[1];
-const libres = new Set(base);
+const libres = new Set(base), antes = new Map((await leer('sitio/libros.json').catch(() => [])).map(l => [l.id, l]));
+const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Buenos_Aires' }).format(new Date()).replaceAll('-', '/'), IMPORTADO = '2026/12/10';
 const fecha = d => d ? String(d).slice(0, 10).replaceAll('-', '/') : '';
 const limpiar = s => String(s || '').replace(/<\s*(br|\/p)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").split(/\n+/).map(x => x.trim()).filter(Boolean);
 
@@ -43,6 +45,13 @@ for (const u of user_books) {
   const m = [...(buscar(moods, t) ?? (b?.m || []).filter(k => !'kl'.includes(k)))].filter(k => 'dmcrpfa'.includes(k));
   if (p > 0 && p <= 250) m.push('k'); else if (p >= 450) m.push('l');
   const l = { id: b?.id || 9e9 + u.book.id, t, a: u.book.contributions?.[0]?.author?.name || b?.a || '', p, r: +(u.rating || 0), d: u.status_id === 3 ? fecha(u.last_read_date) || b?.d || '' : '', e: b?.e || fecha(u.date_added), s: { 1: 'to-read', 2: 'currently-reading', 3: 'read' }[u.status_id], m };
+  // u: último movimiento de un libro empezado. Los importados usan la fecha de Goodreads, porque Hardcover pone la del día de la importación.
+  if (u.status_id === 2) {
+    const x = u.user_book_reads?.[0], ini = fecha(x?.started_at), a = antes.get(l.id);
+    l.g = +(x?.progress_pages || x?.progress || 0);
+    const avanzo = a && (a.s !== l.s || (a.g != null && a.g !== l.g));
+    l.u = avanzo ? hoy : [b && ini <= IMPORTADO ? b.e : ini || fecha(u.date_added), a?.u || ''].sort().at(-1);
+  }
   const w = limpiar(u.review_raw); if (w.length || b?.w) l.w = w.length ? w : b.w;
   if (u.review_has_spoilers || b?.x) l.x = 1;
   const v = buscar(stickers, t) || b?.v; if (v) l.v = v;
