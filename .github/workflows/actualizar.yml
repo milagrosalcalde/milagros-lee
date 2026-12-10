@@ -16,6 +16,7 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main } # siempre lo último, aunque se relance una corrida vieja
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
