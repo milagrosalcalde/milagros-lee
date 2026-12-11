@@ -32,8 +32,10 @@ h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margi
 ::view-transition-group(tapa){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,1.2,.4,1)}
 </style></head><body>
 <style>
-.top{background:var(--pink);border-radius:0 0 44px 44px;padding:clamp(28px,5vw,60px) max(16px,4vw) clamp(22px,3vw,36px);display:grid;justify-items:center;text-align:center;gap:14px}
-.top h1{font-size:clamp(40px,6vw,68px)}
+.top{background:var(--pink);border-radius:0 0 44px 44px;padding:clamp(20px,3vw,36px) max(16px,4vw) clamp(18px,2.4vw,28px);display:grid;justify-items:center;text-align:center;gap:12px}
+.top{position:relative;overflow:hidden;isolation:isolate}
+.bl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.top h1{font-size:clamp(30px,4vw,46px)}
 .top p{margin:0;max-width:46ch;text-wrap:balance}
 .fi{display:flex;justify-content:center;gap:8px;width:min(520px,100%)}
 #lu{flex:none;width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;transition:background .2s}#lu:hover,.fi.ab #lu{background:#ffe3ee}
@@ -41,8 +43,8 @@ h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margi
 .fi input{flex:1;min-height:48px;border:0;border-radius:12px;background:#fff;padding:0 16px;font-size:16px}
 #el{min-height:48px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:0 18px;white-space:nowrap}
 #el:hover{background:#4d1d5a}#el:active{transform:translateY(2px)}
-.fb{width:min(1080px,100%);background:var(--paper);border-radius:28px;padding:clamp(16px,2.2vw,26px);display:grid;gap:14px;justify-items:center}
-.top .fr{font:400 clamp(24px,3.1vw,40px)/1.68 Caprasimo,Georgia,serif;max-width:none;text-wrap:balance}
+.fb{width:fit-content;max-width:min(1080px,100%);background:var(--paper);border-radius:28px;padding:clamp(16px,2.2vw,26px);display:grid;gap:14px;justify-items:center}
+.top .fr{font:400 clamp(19px,2.1vw,27px)/1.7 Caprasimo,Georgia,serif;max-width:none;text-wrap:balance}
 .bk2{font:inherit;line-height:1.15;padding:.1em .5em .16em;border-radius:.42em;border:2.5px dashed var(--ink);transition:background .2s,rotate .2s}
 .bk2::after{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:0 .1em .1em 0;rotate:45deg;margin-left:.4em;translate:0 -.2em;transition:rotate .2s,translate .2s}
 .bk2[aria-expanded=true]::after{rotate:225deg;translate:0 .05em}
@@ -97,11 +99,11 @@ h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margi
 .olv :focus-visible{outline-color:#ffd257}
 </style>
 <div id="lib">
-<div class="top"><h1>Milagros lee</h1>
+<div class="top"><canvas class="bl" id="lava" aria-hidden="true"></canvas><h1>Milagros lee</h1>
 <div class="fb"><p class="fr">Quiero leer <button class="bk2" id="bg" aria-expanded="false" aria-controls="mg"></button> para <button class="bk2" id="bm" aria-expanded="false" aria-controls="md"></button></p>
 <div class="pl" id="mg" role="group" aria-label="Elegí un género" hidden></div><div class="pl" id="md" role="group" aria-label="Elegí un mood" hidden></div>
 <p id="cu" aria-live="polite"></p></div>
-<div class="fi"><button id="lu" aria-label="Buscar por título o autor" aria-expanded="false" aria-controls="bq"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><input id="bq" type="search" placeholder="Buscar título o autor" aria-label="Buscar título o autor" tabindex="-1"><button id="el">Elegí vos</button></div>
+<div class="fi"><button id="lu" aria-label="Buscar por título o autor" aria-expanded="false" aria-controls="bq"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><input id="bq" type="search" placeholder="Buscar título o autor" aria-label="Buscar título o autor" tabindex="-1"><button id="el">Que decida el azar</button></div>
 </div>
 <main id="sv"></main>
 <p class="ft">Puntajes, fechas y reseñas: Hardcover. Las tapas pertenecen a sus editoriales.</p>
@@ -178,6 +180,19 @@ function shelves(){const h=(mood||gen||txt?[G[1],G[0],...G.slice(2)]:G).map(([t,
 $('sv').innerHTML=h||'<p class="no">No hay ninguno así. Todavía.</p>';requestAnimationFrame(flechas);frase()}
 const flechas=()=>document.querySelectorAll('#sv .sh').forEach(h=>{const w=h.querySelector('.rw');h.querySelectorAll('.ar').forEach(a=>a.style.visibility=w.scrollWidth>w.clientWidth+4?'':'hidden')});
 addEventListener('resize',flechas);
+/* lámpara de lava: metaballs dibujados a baja resolución */
+{const cv=$('lava'),x=cv.getContext('2d'),K=2,top=cv.parentNode;let W,H,img,vis=true,t0=performance.now();
+const P=[[.1,.9,.2,11],[.28,.2,.15,14],[.45,.8,.22,12],[.62,.3,.16,9],[.8,.85,.2,15],[.94,.15,.15,10],[.2,.5,.12,13],[.72,.55,.13,8]];
+const fit=()=>{W=Math.ceil(top.clientWidth/K);H=Math.ceil(top.clientHeight/K);cv.width=W;cv.height=H;img=x.createImageData(W,H)};
+const C1=[255,138,190],BG=[255,179,209];
+function frame(now){if(!img)return;const t=(now-t0)/1000,b=P.map(([px,py,r,T],i)=>{const R=r*.62*Math.min(W,H*2.2);return[(px+Math.sin(t*2*Math.PI/(T*1.7)+i)*.07)*W,H*(.5+(py-.5)*1.25*Math.cos(t*2*Math.PI/T+i*1.3)),R*R]});
+const d=img.data;let o=0;for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){let f=0;for(const[a,c,q]of b){const dx=xx-a,dy=(y-c)*1.15;f+=q/(dx*dx+dy*dy+1)}
+const e=Math.min(1,Math.max(0,(f-1)/.035));for(let k=0;k<3;k++)d[o+k]=BG[k]+(C1[k]-BG[k])*e;d[o+3]=255;o+=4}
+x.putImageData(img,0,0)}
+const loop=n=>{if(vis)frame(n);requestAnimationFrame(loop)};
+new ResizeObserver(()=>{fit();frame(performance.now())}).observe(top);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(top);
+if(!calm)requestAnimationFrame(loop)}
 /* filtro: una frase para completar */
 const MOO=Object.keys(M).filter(k=>!GEN.includes(k)),bajo=k=>M[k][0].startsWith('LGBT')?M[k][0]:M[k][0].toLowerCase();
 function frase(){
@@ -198,7 +213,7 @@ $('bq').oninput=e=>{txt=e.target.value.trim();shelves()};
 $('sv').onclick=e=>{const a=e.target.closest('.ar');if(a){const w=a.closest('.sh').querySelector('.rw');w.scrollBy({left:a.dataset.x*w.clientWidth*.8,behavior:calm?'auto':'smooth'});return}const c=e.target.closest('.cd');if(c)go(+c.dataset.id,c.querySelector('.cv'))};
 let spin=false;
 $('el').onclick=async()=>{if(spin)return;let a=T.filter(ok);if(!a.length)a=T;const b=a[Math.random()*a.length|0];if(calm)return go(b.id);spin=true;const bt=$('el');
-for(let i=0;i<11;i++){bt.textContent=a[Math.random()*a.length|0].t.slice(0,12)+'…';await new Promise(r=>setTimeout(r,50+i*13))}bt.textContent='Elegí vos';spin=false;go(b.id)};
+for(let i=0;i<11;i++){bt.textContent=a[Math.random()*a.length|0].t.slice(0,12)+'…';await new Promise(r=>setTimeout(r,50+i*13))}bt.textContent='Que decida el azar';spin=false;go(b.id)};
 /* ficha */
 function like(b){return T.filter(x=>x.id!=b.id).map(x=>[x,x.m.filter(k=>b.m.includes(k)).length+(x.a==b.a?2:0)]).filter(x=>x[1]).sort((x,z)=>z[1]-x[1]).slice(0,8).map(x=>x[0])}
 function sheet(b){const F=b.s=='read'?[['Mi puntaje',st(b.r)],['Páginas',b.p],['Lo leí en',b.d?mes(b.d):'Ni idea']]:[['Páginas',b.p],[b.s=='to-read'?'Me espera desde':vivo(b)?'Leyendo desde':'Olvidado desde',mes(b.s=='to-read'||vivo(b)?b.e:b.u||b.e)]];const k=like(b);
