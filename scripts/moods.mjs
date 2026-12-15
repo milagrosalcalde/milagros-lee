@@ -1,5 +1,5 @@
 // Los tags de cada libro salen sólo de lo que los lectores votaron en Hardcover.
-const MOODS = 'nwtxqzyebsu';
+const MOODS = 'nwtlxqzyebsu';
 const GENEROS = {
   d: /thriller|suspense|psychological/i, // Thriller
   m: /horror|ghost|haunt/i,              // Terror
@@ -24,7 +24,8 @@ export function etiquetar(libro, respaldo = '') {
   const M = k => (t.Mood || []).find(x => x.tag.toLowerCase() === k)?.count || 0;
   const tope = Math.max(0, ...(t.Mood || []).map(x => x.count)), de = (k, parte) => M(k) >= 2 && M(k) >= tope * parte;
   if (de('funny', .55)) out.push('x');
-  if (de('sad', .4) || de('emotional', .95)) out.push('t');
+  if (de('sad', .4)) out.push('t');
+  if (de('emotional', .5)) out.push('l');
   if (de('hopeful', .4) || de('lighthearted', .5) || de('relaxing', .4)) out.push('q');
   if (de('reflective', .4) || de('challenging', .4)) out.push('y');
   if (de('tense', .75)) out.push('n');
@@ -37,7 +38,7 @@ export function etiquetar(libro, respaldo = '') {
   if (odi >= 4 && odi >= quer * 6) out.push('b');
   if (!out.some(k => MOODS.includes(k))) {
     // pocos votos: vale el mood más votado; sin ninguno, el que sugiere el género
-    const uno = { mysterious: 's', tense: 'n', dark: 'w', sad: 't', emotional: 't', funny: 'x', lighthearted: 'q', hopeful: 'q', relaxing: 'q', reflective: 'y', challenging: 'y', adventurous: 'z', informative: 'u' };
+    const uno = { mysterious: 's', tense: 'n', dark: 'w', sad: 't', emotional: 'l', funny: 'x', lighthearted: 'q', hopeful: 'q', relaxing: 'q', reflective: 'y', challenging: 'y', adventurous: 'z', informative: 'u' };
     const v = [...(t.Mood || [])].sort((x, y) => y.count - x.count).map(x => uno[x.tag.toLowerCase()]).find(Boolean);
     const gen = { d: 'n', m: 'w', j: 'w', k: 'w', p: 's', f: 'z', a: 'q', r: 'y', o: 'u' }, w = out.find(k => gen[k]);
     if (v) out.push(v); else if (w) out.push(gen[w]);
@@ -51,12 +52,14 @@ export function todos(libro) {
   const t = libro?.cached_tags || {};
   const suma = (lista, r) => (lista || []).filter(x => r.test(x.tag)).reduce((n, x) => n + x.count, 0);
   const g = [...Object.entries(GENEROS), ...Object.entries(SUELTOS)].map(([k, r]) => [k, suma(t.Genre, r) + (GENEROS[k] ? suma(t.Tag, r) : 0)]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]).map(x => x[0]);
-  const EQ = { funny: 'x', sad: 't', emotional: 't', hopeful: 'q', lighthearted: 'q', relaxing: 'q', inspiring: 'q', reflective: 'y', challenging: 'y', tense: 'n', dark: 'w', adventurous: 'z', mysterious: 's', informative: 'u' };
+  const EQ = { funny: 'x', sad: 't', emotional: 'l', hopeful: 'q', lighthearted: 'q', relaxing: 'q', inspiring: 'q', reflective: 'y', challenging: 'y', tense: 'n', dark: 'w', adventurous: 'z', mysterious: 's', informative: 'u' };
   const vm = {};
   for (const x of t.Mood || []) { const k = EQ[x.tag.toLowerCase()]; if (k) vm[k] = (vm[k] || 0) + x.count; }
   const c = k => (t.Tag || []).find(x => x.tag === k)?.count || 0;
   if (c('Loveable Characters')) vm.e = (vm.e || 0) + c('Loveable Characters');
   if (c('Unloveable Characters')) vm.b = (vm.b || 0) + c('Unloveable Characters');
-  const m = Object.entries(vm).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+  // solo los moods con peso real: dos votos o más y al menos un cuarto del más votado
+  const tope = Math.max(0, ...Object.values(vm));
+  const m = Object.entries(vm).filter(([k, n]) => n >= Math.max(2, tope * .25) && (!'eb'.includes(k) || n >= 3)).sort((x, y) => y[1] - x[1]).map(x => x[0]);
   return { g, m };
 }
