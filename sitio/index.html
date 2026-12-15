@@ -703,7 +703,7 @@ const tira=()=>{const F=frases();if(!F.length)return;let i;do i=Math.random()*F.
 fx.innerHTML=`<blockquote>“${esc(s)}”</blockquote><p><span>sobre <button class="lk" data-id="${b.id}">${esc(b.t)}</button></span><button class="otra">Otra</button></p>`;
 fx.hidden=false;bf.setAttribute('aria-expanded','true');fx.style.animation='none';fx.offsetWidth;fx.style.animation=''};
 bf.onclick=()=>{if(fx.hidden){tira();bf.classList.remove('habla');bf.offsetWidth;bf.classList.add('habla');const o=document.querySelector('.chica .ojo');if(o){o.classList.remove('guino');o.getBBox&&o.getBBox();setTimeout(()=>o.classList.add('guino'),10);setTimeout(()=>o.classList.remove('guino'),600)}}else cierra()};$('abf').onclick=e=>{e.stopPropagation();bf.onclick()};
-fx.onclick=e=>{if(e.target.closest('.otra'))tira();const l=e.target.closest('.lk');if(l){cierra();go(+l.dataset.id)}};
+fx.onclick=e=>{e.stopPropagation();if(e.target.closest('.otra'))tira();const l=e.target.closest('.lk');if(l){cierra();go(+l.dataset.id)}};
 addEventListener('click',e=>{if(!fx.hidden&&!e.target.closest('.barra,.abajo'))cierra()});
 addEventListener('hashchange',cierra);addEventListener('keydown',e=>{if(e.key=='Escape'&&!fx.hidden){cierra();bf.focus()}})}
 marca()
