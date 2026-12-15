@@ -53,6 +53,7 @@ for (const u of user_books) {
   if (u.status_id === 2) {
     const x = u.user_book_reads?.[0], ini = fecha(x?.started_at), a = antes.get(l.id);
     l.g = +(x?.progress_pages || x?.progress || 0);
+    if (ini) l.q = ini; // fecha en que lo empecé a leer
     const avanzo = a && (a.s !== l.s || (a.g != null && a.g !== l.g));
     l.u = avanzo ? hoy : [b && ini <= IMPORTADO ? b.e : ini || fecha(u.date_added), a?.u || ''].sort().at(-1);
     l.k = [fecha(u.updated_at), ini, fecha(u.date_added)].filter(Boolean).sort().at(-1) || '';
