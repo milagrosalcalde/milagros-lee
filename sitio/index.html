@@ -45,7 +45,7 @@ html.desliza::view-transition-new(root){animation:vtEntra .8s cubic-bezier(.5,0,
 .top h1{font-size:clamp(30px,4vw,46px)}
 .portada{position:sticky;top:0;height:100svh;min-height:480px;background:var(--pink);overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;justify-items:center;padding:calc(var(--barra) + 16px) 16px 0}
 
-:root{--barra:84px}
+:root{--barra:72px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .barra{position:fixed;z-index:50;top:12px;left:max(12px,2vw);right:max(12px,2vw);display:flex;gap:10px;align-items:stretch;pointer-events:none}
 .barra>*{pointer-events:auto}
@@ -117,7 +117,7 @@ body{padding-bottom:84px}.portada{height:calc(100svh - 78px);min-height:420px}
 .frase .otra{background:var(--ink);color:#fff;border-radius:14px;min-height:40px;padding:0 16px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.frase:not([hidden]){animation:globo .45s cubic-bezier(.3,1.5,.5,1)}@keyframes globo{from{scale:.6;opacity:0}}}
 #nv{padding-top:var(--barra)}#fc div.bd{padding-top:calc(var(--barra) + 14px)}
-@media(max-width:700px){:root{--barra:76px}.bn{padding-left:14px;min-height:54px}.lks a{padding:0 9px;font-size:14px;min-height:40px}.bf{padding:5px;min-height:54px}.bf{padding:5px}.bf .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:700px){:root{--barra:68px}.bn{padding-left:14px;min-height:54px}.lks a{padding:0 9px;font-size:14px;min-height:40px}.bf{padding:5px;min-height:54px}.bf{padding:5px}.bf .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:420px){.logo{font-size:18px}.lks a{padding:0 7px;font-size:13px}.bn{gap:6px}}
 .ht{font-size:clamp(60px,12.5vw,184px);line-height:.88;letter-spacing:-.01em;text-align:center;margin:0;text-wrap:balance}
 .ht span{display:inline-block}
@@ -311,7 +311,7 @@ body{padding-bottom:84px}.portada{height:calc(100svh - 78px);min-height:420px}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.pc{animation:cae linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes cae{from{rotate:calc(var(--r)*-4);translate:0 80px}}}}
 @media(max-width:860px){.nx{grid-template-columns:1fr}.izq{position:static}.pila{gap:22vh}.pc{top:calc(var(--hb,0px) + 12px + var(--i)*9px)}}
 </style>
-<nav class="barra" aria-label="Principal"><div class="bn"><a class="logo" href="#biblioteca">Milagros lee</a><span class="lyc" id="lyc"></span><div class="lks"><span class="ind" aria-hidden="true"></span><a href="#biblioteca" data-v="lib">Biblioteca</a><a href="#numeros" data-v="nv">Mis números</a></div></div><button class="bf" id="bf" aria-expanded="false" aria-controls="frase"><span class="lg">Una frase</span><svg class="av" viewBox="595 -12 220 220" aria-hidden="true"><use href="#cuerpo"/></svg></button><div class="frase" id="frase" hidden></div></nav>
+<nav class="barra compacta" aria-label="Principal"><div class="bn"><a class="logo" href="#biblioteca">Milagros lee</a><span class="lyc" id="lyc"></span><div class="lks"><span class="ind" aria-hidden="true"></span><a href="#biblioteca" data-v="lib">Biblioteca</a><a href="#numeros" data-v="nv">Mis números</a></div></div><button class="bf" id="bf" aria-expanded="false" aria-controls="frase"><span class="lg">Una frase</span><svg class="av" viewBox="595 -12 220 220" aria-hidden="true"><use href="#cuerpo"/></svg></button><div class="frase" id="frase" hidden></div></nav>
 <nav class="abajo" aria-label="Secciones"><span class="ind" aria-hidden="true"></span><a href="#biblioteca" data-v="lib">Biblioteca</a><a href="#numeros" data-v="nv">Mis números</a><button type="button" id="abf">Una frase</button></nav>
 <div id="lib">
 <div class="portada"><h1 class="vh">Milagros lee</h1><div class="fb"><p class="fr">Quiero leer <button class="bk2" id="bg" aria-expanded="false" aria-controls="mg"></button> para <button class="bk2" id="bm" aria-expanded="false" aria-controls="md"></button></p>
@@ -542,7 +542,7 @@ else ly.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 new ResizeObserver(aj).observe(document.querySelector('.portada .fb'));addEventListener('resize',aj);addEventListener('hashchange',()=>setTimeout(aj,30));aj()}
 
 {const ba=document.querySelector('.barra'),tp=document.querySelector('#lib>.top');let pend=false;
-const tono=()=>{pend=false;const clara=!$('lib').hidden&&tp.getBoundingClientRect().top>ba.getBoundingClientRect().bottom+4;ba.classList.toggle('clara',clara);ba.classList.toggle('compacta',!clara&&scrollY>40)};
+const tono=()=>{pend=false;const clara=!$('lib').hidden&&tp.getBoundingClientRect().top>ba.getBoundingClientRect().bottom+4;ba.classList.toggle('clara',clara);ba.classList.add('compacta')};
 addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(tono)}},{passive:true});addEventListener('resize',tono);addEventListener('hashchange',()=>setTimeout(tono,60));tono()}
 }
 }
