@@ -70,8 +70,9 @@ button.lyc:hover{background:#ffe3ee}
 .bf.habla .av{animation:hablar .55s ease-in-out}@keyframes hablar{25%{rotate:-10deg;scale:1.08}60%{rotate:7deg}}
 .ojo.guino{animation:guino .45s ease-in-out!important}@keyframes guino{40%,60%{scale:1 .08}}}
 .ojo{transform-box:fill-box;transform-origin:center}
-.barra .lyc,.barra.clara .lyc{background:none;height:auto;padding:0;margin-left:.38em;gap:.32em;font:400 clamp(21px,1.9vw,26px)/1 Caprasimo,Georgia,serif;color:#ef2790;max-width:min(34vw,420px)}
-.barra .lyc b{font-weight:400}.barra button.lyc:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.barra .lyc,.barra.clara .lyc{background:none;height:auto;padding:7px 14px 7px 9px;margin:-7px 0 -7px calc(.38em - 9px);border-radius:14px;transition:background .25s,box-shadow .25s,translate .25s;gap:.32em;font:400 clamp(21px,1.9vw,26px)/1 Caprasimo,Georgia,serif;color:#ef2790;max-width:min(34vw,420px)}
+.barra .lyc b{font-weight:400}.barra button.lyc:hover,.barra button.lyc:focus-visible{background:#ffe3ee;box-shadow:inset 0 0 0 1.5px #ef279033}.barra.clara button.lyc:hover,.barra.clara button.lyc:focus-visible{background:#ffffffb3;box-shadow:0 6px 16px -10px #3b326866}
+.barra button.lyc:hover .mi{rotate:3deg;scale:1.08}.barra .lyc .mi{transition:rotate .3s cubic-bezier(.3,1.5,.5,1),scale .3s}
 .barra .lyc .mi{width:.92em;height:1.28em;border-radius:3px;rotate:-5deg}
 .barra .lyc.va svg{display:none}
 .barra.compacta .lyc{font-size:clamp(19px,1.6vw,22px);height:auto}
@@ -213,6 +214,21 @@ body{padding-bottom:84px}.portada{height:calc(100svh - 78px);min-height:420px}
 .rw::-webkit-scrollbar{display:none}
 .cd{position:relative;flex:0 0 clamp(188px,18.6vw,248px);scroll-snap-align:start;border-radius:18px;background:color-mix(in srgb,var(--k) 36%,#fff);padding:10px 10px 14px;text-align:left;rotate:var(--g);transition:rotate .25s,translate .25s;display:flex;flex-direction:column}
 .cd:hover{rotate:0deg;translate:0 -8px}
+.rw-an{scroll-snap-type:x mandatory}
+.cd.an{flex:0 0 min(980px,calc(100vw - 2*max(16px,4vw)));flex-direction:row;gap:clamp(14px,2.4vw,28px);padding:14px clamp(14px,2vw,22px) 14px 14px;align-items:stretch}
+.cd.an .cw{flex:0 0 clamp(110px,15vw,180px);align-self:flex-start}
+.cd.an .ai{display:flex;flex-direction:column;min-width:0;flex:1;padding:6px 0 2px}
+.cd.an .gs{margin-top:0}
+.cd.an .nt{font-size:clamp(22px,2.4vw,32px);-webkit-line-clamp:2}
+.cd.an .au{font-size:15px;margin-bottom:10px}
+.cd.an .zz{font-size:15px;line-height:1.4;margin:0 2px 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:62ch}
+.cd.an .pr{display:grid;gap:6px;margin:0 2px 14px;max-width:520px}
+.cd.an .br{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
+.cd.an .br i{display:block;height:100%;min-width:10px;border-radius:5px;background:var(--ink)}
+.cd.an .pt{font-size:14px;font-weight:650}
+.cd.an:hover{translate:0 -4px}
+@media(max-width:560px){.cd.an{gap:12px;padding:10px 12px 10px 10px}.cd.an .cw{flex-basis:96px}.cd.an .nt{font-size:19px}.cd.an .au{font-size:13px;margin-bottom:6px}.cd.an .zz{display:none}.cd.an .pr{margin-bottom:10px}}
+
 .cd .nt{font:400 clamp(16px,1.35vw,18px)/1.12 Caprasimo,Georgia,serif;margin:10px 2px 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
 .cd .au{margin:0 2px 6px;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd .me{margin:0 2px 12px;font-size:13px;font-weight:600}
@@ -390,6 +406,9 @@ const st=n=>'★'.repeat(n|0)+(n%1?'½':'');
 const mes=d=>{const[y,m]=d.split('/');return ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][m-1]+' '+y};
 const GEN='dmpfarjicgvho',gens=b=>b.m.filter(k=>GEN.includes(k)),mds=b=>b.m.filter(k=>!GEN.includes(k));
 const tags=(b,g=99,n=99)=>etq([...gens(b).slice(0,g),...mds(b).slice(0,n)]),etq=ks=>ks.map(k=>`<span class="tag${GEN.includes(k)?' gn':''}" style="--b:${M[k][1]};--f:${M[k][2]}">${M[k][0]}</span>`).join('');
+function ancha(b){const g=b.g||0,pg=g>0&&g<=b.p?g:0,pc=pg&&b.p?Math.round(pg/b.p*100):(g>0&&g<=100&&!pg?g:0);
+const av=pg?`Página ${pg} de ${b.p}`:pc?`Voy por el ${pc}%`:`Recién empezado`;
+return `<button class="cd an" data-id="${b.id}" style="${vars(b)};--g:-.6deg" aria-label="${esc(b.t)}, de ${esc(b.a)}"><span class="cw">${cover(b)}</span><span class="ai"><span class="gs">${tags(b,3,0)}</span><span class="nt">${esc(b.t)}</span><span class="au">${esc(b.a)}</span>${b.z?`<span class="zz">${esc(b.z)}</span>`:''}<span class="pr"><span class="br"><i style="width:${pc}%"></i></span><span class="pt">${av}${pc&&pg?` · ${pc}%`:''}</span></span><span class="tg">${tags(b,0,4)}</span></span></button>`}
 function card(b){return `<button class="cd" data-id="${b.id}" style="${vars(b)};--g:${[-1.6,.9,-.6,1.7,-1][b.i%5]}deg" aria-label="${esc(b.t)}, de ${esc(b.a)}"><span class="cw">${cover(b)}${b.v?`<span class="stk">${esc(b.v)}</span>`:''}</span><span class="gs">${tags(b,2,0)}</span><span class="nt">${esc(b.t)}</span><span class="au">${esc(b.a)}</span><span class="me">${b.s=='read'?st(b.r):b.p+' páginas'}</span><span class="tg">${tags(b,0,3)}</span></button>`}
 /* biblioteca */
 let mood='',gen='',txt='',y0=0;
@@ -445,7 +464,7 @@ cor&&cor!=lar?pc('ti cn','--c:#f3be25;--f:#3b3268',`<div class="tp">${mini(cor)}
 return `<section class="nu" id="nu" aria-labelledby="nut"><div class="nh"><h1 id="nut">Mis números</h1><div class="an" role="group" aria-label="Año">${[...anios,'todo'].map(y=>`<button data-an="${y}" aria-pressed="${y==anio}">${y=='todo'?'Siempre':y}</button>`).join('')}</div></div>
 <div class="nx"><div class="izq"><div class="nc de${todo?' to':''}">${de}</div>${izq}</div><div class="pila">${cards.join('')}</div></div></section>`}
 G.push(['Olvidados',b=>b.s=='currently-reading'&&!vivo(b)]);
-function shelves(){let h=(mood||gen||txt?[G[1],G[0],...G.slice(2)]:G).map(([t,q])=>{const a=B.filter(b=>q(b)&&ok(b));if(t.startsWith('Leídos en'))a.sort((x,z)=>z.d.localeCompare(x.d));return a.length?`<section class="sh${t=='Olvidados'?' olv':''}">${t=='Olvidados'?TELAS:''}<header><h2>${t}<small>${a.length}</small></h2>${a.length>4?'<button class="ar" data-x="-1" aria-label="Anteriores">←</button><button class="ar" data-x="1" aria-label="Siguientes">→</button>':''}</header><div class="rw">${a.map(card).join('')}</div></section>`:''}).join('');
+function shelves(){let h=(mood||gen||txt?[G[1],G[0],...G.slice(2)]:G).map(([t,q])=>{const a=B.filter(b=>q(b)&&ok(b));if(t.startsWith('Leídos en'))a.sort((x,z)=>z.d.localeCompare(x.d));return a.length?`<section class="sh${t=='Olvidados'?' olv':''}">${t=='Olvidados'?TELAS:''}<header><h2>${t}<small>${a.length}</small></h2>${a.length>4?'<button class="ar" data-x="-1" aria-label="Anteriores">←</button><button class="ar" data-x="1" aria-label="Siguientes">→</button>':''}</header><div class="rw${t=='Leyendo'?' rw-an':''}">${a.map(t=='Leyendo'?ancha:card).join('')}</div></section>`:''}).join('');
 $('sv').innerHTML=h||'<p class="no">No hay ninguno así. Todavía.</p>';requestAnimationFrame(flechas);frase()}
 const flechas=()=>document.querySelectorAll('#sv .sh').forEach(h=>{const w=h.querySelector('.rw');h.querySelectorAll('.ar').forEach(a=>a.style.visibility=w.scrollWidth>w.clientWidth+4?'':'hidden')});
 addEventListener('resize',flechas);
