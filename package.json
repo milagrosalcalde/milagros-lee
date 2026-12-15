@@ -1,1 +1,24 @@
-{ "name": "milagros-lee", "private": true, "type": "module", "scripts": { "traer": "node scripts/traer.mjs" }, "dependencies": { "sharp": "^0.33.5" } }
+{
+  "name": "milagros-lee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mi biblioteca personal de lectura, con datos de Hardcover que se actualizan solos.",
+  "author": "Milagros Alcalde",
+  "license": "MIT",
+  "homepage": "https://milagrosalcalde.github.io/milagros-lee/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/milagrosalcalde/milagros-lee.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "traer": "node scripts/traer.mjs",
+    "ver": "npx --yes serve sitio"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
