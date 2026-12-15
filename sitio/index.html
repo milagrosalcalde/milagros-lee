@@ -231,11 +231,12 @@ body{padding-bottom:84px}.portada{height:calc(100svh - 78px);min-height:420px}
 
 .cd .nt{font:400 clamp(16px,1.35vw,18px)/1.12 Caprasimo,Georgia,serif;margin:10px 2px 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
 .cd .au{margin:0 2px 6px;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd .me{margin:0 2px 12px;font-size:13px;font-weight:600}
-@media(max-width:560px){.cd{flex-basis:clamp(150px,43vw,210px);padding:8px 8px 12px;border-radius:16px}.cd .tag{font-size:12px;padding:2px 8px}.cd .gs .tag{font-size:11px}.rw{gap:12px}}
+.cd .me{margin:0 2px 10px;font-size:13px;font-weight:600}
+@media(max-width:560px){.cd{flex-basis:clamp(150px,43vw,210px);padding:8px 8px 12px;border-radius:16px}.cd .tag{font-size:12px;padding:2px 8px}.cd .gs .tag{font-size:11px}.rw{gap:14px!important}}
 .cd .gs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 2px 0}.cd .gs:empty{display:none}.cd .gs+.nt{margin-top:8px}
 #fc .tg.gs{margin-bottom:12px}#fc .tg:empty{display:none}
-.cd .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.cd .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:0}
+.rw{align-items:flex-start;gap:clamp(18px,2.2vw,30px)!important}
 .cd .tag{font-size:13px;padding:3px 9px;white-space:normal;line-height:1.2}
 .cw{position:relative;display:block}.cd .stk{left:-14px;bottom:14%;font-size:14px;padding:7px 11px;max-width:105%}
 .no{padding:60px 16px;text-align:center;font-size:18px}
@@ -409,7 +410,7 @@ const tags=(b,g=99,n=99)=>etq([...gens(b).slice(0,g),...mds(b).slice(0,n)]),etq=
 function ancha(b){const g=b.g||0,pg=g>0&&g<=b.p?g:0,pc=pg&&b.p?Math.round(pg/b.p*100):(g>0&&g<=100&&!pg?g:0);
 const av=pg?`Página ${pg} de ${b.p}`:pc?`Voy por el ${pc}%`:`Recién empezado`;
 return `<button class="cd an" data-id="${b.id}" style="${vars(b)};--g:-.6deg" aria-label="${esc(b.t)}, de ${esc(b.a)}"><span class="cw">${cover(b)}</span><span class="ai"><span class="gs">${tags(b,3,0)}</span><span class="nt">${esc(b.t)}</span><span class="au">${esc(b.a)}</span>${b.z?`<span class="zz">${esc(b.z)}</span>`:''}<span class="pr"><span class="br"><i style="width:${pc}%"></i></span><span class="pt">${av}${pc&&pg?` · ${pc}%`:''}</span></span><span class="tg">${tags(b,0,4)}</span></span></button>`}
-function card(b){return `<button class="cd" data-id="${b.id}" style="${vars(b)};--g:${[-1.6,.9,-.6,1.7,-1][b.i%5]}deg" aria-label="${esc(b.t)}, de ${esc(b.a)}"><span class="cw">${cover(b)}${b.v?`<span class="stk">${esc(b.v)}</span>`:''}</span><span class="gs">${tags(b,2,0)}</span><span class="nt">${esc(b.t)}</span><span class="au">${esc(b.a)}</span><span class="me">${b.s=='read'?st(b.r):b.p+' páginas'}</span><span class="tg">${tags(b,0,3)}</span></button>`}
+function card(b){return `<button class="cd" data-id="${b.id}" style="${vars(b)};--g:${[-1.6,.9,-.6,1.7,-1][b.i%5]}deg" aria-label="${esc(b.t)}, de ${esc(b.a)}"><span class="cw">${cover(b)}${b.v?`<span class="stk">${esc(b.v)}</span>`:''}</span><span class="gs">${tags(b,2,0)}</span><span class="nt">${esc(b.t)}</span><span class="au">${esc(b.a)}</span><span class="me">${b.s=='read'?st(b.r):b.p+' páginas'}</span><span class="tg">${tags(b,0,2)}</span></button>`}
 /* biblioteca */
 let mood='',gen='',txt='',y0=0;
 const L=B.filter(b=>b.s=='read'),T=B.filter(b=>b.s=='to-read'),sum=a=>a.reduce((x,b)=>x+b.p,0),f=n=>n.toLocaleString('es-AR');
