@@ -588,7 +588,7 @@ if(!A.length)return `<section class="nu mundo" id="nu" aria-labelledby="nut">${h
 if(modo=='compacto')return `<section class="nu mundo" id="nu" aria-labelledby="nut">${hdr}<div class="nx"><div class="izq"><div class="nc de${todo?' to':''}">${de}</div>${izq}</div><div class="pila">${cards.join('')}</div></div></section>`;
 /* modo viaje */
 const D=(k)=>{const S=[['✦',0],['●',1],['◆',2],['✦',3],['●',4]];return `<span class="dec" aria-hidden="true">${S.map(([c,i])=>`<i class="d${(k+i)%5}" style="--x:${(k*37+i*23)%92+2}%;--y:${(k*53+i*31)%84+6}%;--t:${3+((k+i)%4)}s">${c}</i>`).join('')}</span>`};
-const BGS=['#d3ecfa','#e6e7f8','#fdf6ea','#cfe2f7','#eee5f6','#e3f1fb','#dfe2f6'];let cn=0;const cap=(tit,sub,viz,cls='')=>{cn++;return `<section class="cap ${cls}${cn%2?'':' alt'}" style="--bg:${BGS[(cn-1)%BGS.length]};--z:${cn}"><div class="ctx"><span class="nro">${String(cn).padStart(2,'0')}</span><h2 class="cf">${tit}</h2>${sub?`<p class="cs">${sub}</p>`:''}</div><div class="viz">${viz}</div></section>`};
+const BGS=['#ffe1ee','#fdedb6','#d5d8f0','#fcd7da','#d3ecfa','#ecdcf4','#ffd3e6'];let cn=0;const cap=(tit,sub,viz,cls='')=>{cn++;return `<section class="cap ${cls}${cn%2?'':' alt'}" style="--bg:${BGS[(cn-1)%BGS.length]};--z:${cn}"><div class="ctx"><span class="nro">${String(cn).padStart(2,'0')}</span><h2 class="cf">${tit}</h2>${sub?`<p class="cs">${sub}</p>`:''}</div><div class="viz">${viz}</div></section>`};
 const em=x=>`<em>${x}</em>`;
 const caps=[];
 // 1. cuántos
