@@ -1,7 +1,7 @@
 // Trae la biblioteca de Hardcover y guarda libros y tapas en sitio/.
 import { readFile, writeFile, access } from 'node:fs/promises';
 import sharp from 'sharp';
-import { etiquetar } from './moods.mjs';
+import { etiquetar, todos } from './moods.mjs';
 
 const URL_API = process.env.HARDCOVER_URL || 'https://api.hardcover.app/v1/graphql';
 const token = (process.env.HARDCOVER_TOKEN || '').trim().replace(/^Bearer\s+/i, '');
@@ -49,6 +49,7 @@ for (const u of user_books) {
   const t = b?.t || titulos[0], p = b?.p || u.edition?.pages || u.book.pages || 0;
   const m = etiquetar(ali && !ali.tags ? null : u.book, buscar(moods, t));
   const l = { id: b?.id || 9e9 + u.book.id, t, a: u.book.contributions?.[0]?.author?.name || b?.a || '', p, r: +(u.rating || 0), d: u.status_id === 3 ? fecha(u.last_read_date) || b?.d || '' : '', e: b?.e || fecha(u.date_added), s: { 1: 'to-read', 2: 'currently-reading', 3: 'read' }[u.status_id], m };
+  if (!(ali && !ali.tags)) { const x = todos(u.book); if (x.g.length) l.ga = x.g; if (x.m.length) l.ma = x.m; }
   // u: último movimiento de un libro empezado. Los importados usan la fecha de Goodreads, porque Hardcover pone la del día de la importación.
   if (u.status_id === 2) {
     const x = u.user_book_reads?.[0], ini = fecha(x?.started_at), a = antes.get(l.id);
