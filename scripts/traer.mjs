@@ -19,14 +19,18 @@ async function pedir(query, variables = {}) {
 
 const { me } = await pedir('{ me { id } }');
 const yo = Array.isArray(me) ? me[0]?.id : me?.id;
-const { user_books } = await pedir(`query ($u: Int!) {
+// updated_at dice cuándo tocaste el libro por última vez (por ejemplo, al marcarlo como leyendo); si Hardcover no lo ofrece, se sigue sin él.
+const consulta = extra => `query ($u: Int!) {
   user_books(where: {user_id: {_eq: $u}, status_id: {_in: [1, 2, 3]}, privacy_setting_id: {_neq: 3}}, order_by: {date_added: desc}) {
-    status_id rating review_raw review_has_spoilers date_added last_read_date
+    status_id rating review_raw review_has_spoilers date_added last_read_date ${extra}
     book { id slug title pages cached_tags image { url } contributions { author { name } } }
     edition { title pages isbn_13 image { url } }
     user_book_reads(order_by: {id: desc}, limit: 1) { progress progress_pages started_at }
   }
-}`, { u: yo });
+}`;
+let user_books;
+try { ({ user_books } = await pedir(consulta('updated_at'), { u: yo })); }
+catch (e) { console.warn('Sin updated_at:', e.message.slice(0, 160)); ({ user_books } = await pedir(consulta(''), { u: yo })); }
 if (!user_books?.length) { console.error('Hardcover no devolvió libros: no toco nada.'); process.exit(1); }
 
 const base = await leer('datos/goodreads.json'), stickers = await leer('datos/stickers.json'), sinopsis = await leer('datos/sinopsis.json'), moods = await leer('datos/moods.json'), alias = await leer('datos/alias.json');
@@ -51,6 +55,7 @@ for (const u of user_books) {
     l.g = +(x?.progress_pages || x?.progress || 0);
     const avanzo = a && (a.s !== l.s || (a.g != null && a.g !== l.g));
     l.u = avanzo ? hoy : [b && ini <= IMPORTADO ? b.e : ini || fecha(u.date_added), a?.u || ''].sort().at(-1);
+    l.k = [fecha(u.updated_at), ini, fecha(u.date_added)].filter(Boolean).sort().at(-1) || '';
   }
   if (sinopsis[l.id] || buscar(sinopsis, t)) l.z = sinopsis[l.id] || buscar(sinopsis, t);
   if (u.book.slug && !ali) l.h = u.book.slug;
