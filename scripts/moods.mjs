@@ -8,7 +8,7 @@ const GENEROS = {
   a: /romance/i,                         // Romance
   r: /science fiction(?! & fantasy)|dystop|sci-fi/i, // Ciencia ficción
 };
-const SUELTOS = { o: /^(?!juvenile).*non-?fiction|business|technology|self-help/i, j: /paranormal|supernatural|gothic/i, i: /historical/i, c: /contemporary|realistic/i, v: /classic/i, g: /young adult|\bya\b/i, h: /lgbt|queer|gay|lesbian|m\/m|danmei/i };
+const SUELTOS = { o: /^(?!juvenile).*non-?fiction|business|technology|self-help/i, j: /gothic/i, k: /paranormal|supernatural/i, i: /historical/i, c: /contemporary|realistic/i, v: /classic/i, g: /young adult|\bya\b/i, h: /lgbt|queer|gay|lesbian|m\/m|danmei/i };
 
 // respaldo: tags puestos a mano, que se usan sólo mientras Hardcover no tenga moods (o género) de ese libro.
 export function etiquetar(libro, respaldo = '') {
@@ -39,7 +39,7 @@ export function etiquetar(libro, respaldo = '') {
     // pocos votos: vale el mood más votado; sin ninguno, el que sugiere el género
     const uno = { mysterious: 's', tense: 'n', dark: 'w', sad: 't', emotional: 't', funny: 'x', lighthearted: 'q', hopeful: 'q', relaxing: 'q', reflective: 'y', challenging: 'y', adventurous: 'z', informative: 'u' };
     const v = [...(t.Mood || [])].sort((x, y) => y.count - x.count).map(x => uno[x.tag.toLowerCase()]).find(Boolean);
-    const gen = { d: 'n', m: 'w', j: 'w', p: 's', f: 'z', a: 'q', r: 'y', o: 'u' }, w = out.find(k => gen[k]);
+    const gen = { d: 'n', m: 'w', j: 'w', k: 'w', p: 's', f: 'z', a: 'q', r: 'y', o: 'u' }, w = out.find(k => gen[k]);
     if (v) out.push(v); else if (w) out.push(gen[w]);
   }
   return out;
