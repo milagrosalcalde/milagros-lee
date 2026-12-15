@@ -637,7 +637,7 @@ return `<section class="nu mundo" id="nu" aria-labelledby="nut">${hdr}<div class
 G.push(['Olvidados',b=>b.s=='currently-reading'&&!vivo(b)]);
 function shelves(){let h=(mood||gen||txt?[G[1],G[0],...G.slice(2)]:G).map(([t,q])=>{const a=B.filter(b=>q(b)&&ok(b));if(t.startsWith('Leídos en'))a.sort((x,z)=>z.d.localeCompare(x.d));return a.length?`<section class="sh${t=='Olvidados'?' olv':''}">${t=='Olvidados'?TELAS:''}<header><h2>${t}<small>${a.length}</small></h2>${a.length>4?'<button class="ar" data-x="-1" aria-label="Anteriores">←</button><button class="ar" data-x="1" aria-label="Siguientes">→</button>':''}</header><div class="rw${t=='Leyendo'?' rw-an':''}">${a.map(t=='Leyendo'?ancha:card).join('')}</div></section>`:''}).join('');
 $('sv').innerHTML=h||'<p class="no">No hay ninguno así. Todavía.</p>';requestAnimationFrame(flechas);frase()}
-const flechas=()=>document.querySelectorAll('#sv .sh').forEach(h=>{const w=h.querySelector('.rw');h.querySelectorAll('.ar').forEach(a=>a.style.visibility=w.scrollWidth>w.clientWidth+4?'':'hidden')});
+const flechas=()=>document.querySelectorAll('#sv .sh,#fc .sh').forEach(h=>{const w=h.querySelector('.rw');h.querySelectorAll('.ar').forEach(a=>a.style.visibility=w.scrollWidth>w.clientWidth+4?'':'hidden')});
 addEventListener('resize',flechas);
 /* filtro: una frase para completar */
 const MOO=Object.keys(M).filter(k=>!GEN.includes(k)),bajo=k=>M[k][0].startsWith('LGBT')?M[k][0]:M[k][0].toLowerCase();
@@ -677,13 +677,13 @@ function like(b){return T.filter(x=>x.id!=b.id).map(x=>[x,x.m.filter(k=>b.m.incl
 function sheet(b){const F=b.s=='read'?[['Mi puntaje',st(b.r)],['Páginas',b.p],['Lo leí en',b.d?mes(b.d):'Ni idea']]:[['Páginas',b.p],[b.s=='to-read'?'Me espera desde':vivo(b)?'Leyendo desde':'Olvidado desde',mes(b.s=='to-read'||vivo(b)?b.e:b.u||b.e)]];const k=like(b);
 $('fc').innerHTML=`<div style="${vars(b)}"><div class="bd"><button class="bk">← Biblioteca</button><p>${esc(b.a)}</p><div class="tg gs">${tags(b,99,0)}</div><h1>${esc(b.t)}</h1><div class="tg">${tags(b,0)}</div></div><div class="hero">${cover(b)}${b.v?`<span class="stk" style="${stk(b)}">${esc(b.v)}</span>`:''}</div></div><dl class="fa">${F.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`+
 (b.z||b.h?`<section class="rv"><h2>De qué va</h2>${b.z?`<p>${esc(b.z)}</p>`:''}${b.h?`<a class="hc" target="_blank" rel="noopener" href="https://hardcover.app/books/${encodeURIComponent(b.h)}">Ver en Hardcover ↗</a>`:''}</section>`:'')+(b.w?`<section class="rv"><h2>Mi veredicto</h2>${b.x?'<button id="ver">Ver igual, aunque hay spoilers</button>':''}<div id="rt" class="${b.x?'sp':''}" ${b.x?'aria-hidden="true"':''}>${b.w.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`:'')+
-(k.length?`<section class="sh"><header><h2>${b.s=='read'?'Después de este':'También podría ser'}</h2></header><div class="rw">${k.map(card).join('')}</div></section>`:'')+'<p class="ft"></p>'}
-function render(id){const b=by[id];$('nv').hidden=true;$('lib').hidden=!!b;$('fc').hidden=!b;if(b){sheet(b);ir(0)}else ir(y0);marca()}
+(k.length?`<section class="sh"><header><h2>${b.s=='read'?'Después de este':'También podría ser'}</h2><button class="ar" data-x="-1" aria-label="Anteriores">←</button><button class="ar" data-x="1" aria-label="Siguientes">→</button></header><div class="rw">${k.map(card).join('')}</div></section>`:'')+'<p class="ft"></p>'}
+function render(id){const b=by[id];$('nv').hidden=true;$('lib').hidden=!!b;$('fc').hidden=!b;if(b){sheet(b);ir(0);requestAnimationFrame(flechas)}else ir(y0);marca()}
 let now=0;
 const idOf=()=>+(location.hash.match(/^#libro-(\d+)$/)||[])[1]||0;
 function go(id,el){if(!now)y0=scrollY;const run=()=>{if(el)el.style.viewTransitionName='';now=id;render(id)};
 if(document.startViewTransition&&!calm){const old=$('fc').querySelector('.hero .cv');if(old&&el)old.style.viewTransitionName='none';if(el)el.style.viewTransitionName='tapa';document.startViewTransition(run).finished.catch(()=>{}).finally(()=>{location.hash='libro-'+id})}else{run();location.hash='libro-'+id}}
-$('fc').onclick=e=>{const c=e.target.closest('.cd');if(c)return go(+c.dataset.id,c.querySelector('.cv'));
+$('fc').onclick=e=>{const a=e.target.closest('.ar');if(a){const w=a.closest('.sh').querySelector('.rw');w.scrollBy({left:a.dataset.x*w.clientWidth*.8,behavior:calm?'auto':'smooth'});return}const c=e.target.closest('.cd');if(c)return go(+c.dataset.id,c.querySelector('.cv'));
 if(e.target.closest('.bk')){back();return}if(e.target.id=='ver'){$('rt').className='';$('rt').removeAttribute('aria-hidden');e.target.remove()}};
 function back(){const id=now,run=()=>{now=0;render(0);const c=document.querySelector(`#sv .cd[data-id="${id}"] .cv`);if(c){const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){c.style.viewTransitionName='tapa';setTimeout(()=>c.style.viewTransitionName='',700)}}};
 if(document.startViewTransition&&!calm)document.startViewTransition(run);else run();location.hash='biblioteca'}
