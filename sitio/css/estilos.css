@@ -4279,3 +4279,685 @@ blockquote,
   background: var(--ink);
   translate: 0 -2px;
 }
+
+/* ===== Celu: una sola barra arriba ===== */
+.txc {
+  display: none;
+}
+@media (max-width: 560px) {
+  .abajo {
+    display: none !important;
+  }
+  body {
+    padding-bottom: 0 !important;
+  }
+  .barra .lyc {
+    display: none !important;
+  }
+  .barra .lks {
+    display: flex !important;
+    margin-left: auto;
+  }
+  .barra .lks a {
+    padding-inline: 12px !important;
+    font-size: 14px !important;
+  }
+  .barra .bf {
+    display: flex !important;
+    padding: 4px !important;
+  }
+  .barra .bf .lg {
+    display: none !important;
+  }
+  .barra .bf::before {
+    display: none !important;
+  }
+  .bn {
+    padding-right: 6px !important;
+    gap: 4px;
+  }
+  .txl {
+    display: none;
+  }
+  .txc {
+    display: inline;
+  }
+}
+@media (max-width: 560px) {
+  .barra .lks a[data-v='lib'] {
+    display: grid !important;
+  }
+  .barra .frase {
+    top: calc(68px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 10px;
+    right: 10px;
+    transform-origin: 90% 0;
+  }
+  .barra .frase::before {
+    top: -9px;
+    bottom: auto;
+    right: 22px;
+  }
+  .portada {
+    height: min(100svh, 620px);
+    min-height: 520px;
+  }
+}
+@media (max-width: 380px) {
+  .barra .logo {
+    font-size: 16px !important;
+  }
+  .barra .lks a {
+    padding-inline: 9px !important;
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 350px) {
+  .barra.compacta .logo,
+  .barra .bn .logo {
+    font-size: 15px !important;
+  }
+  .barra .lks a {
+    padding-inline: 7px !important;
+    font-size: 12.5px !important;
+  }
+  .bn {
+    padding-left: 12px !important;
+  }
+}
+#fc {
+  overflow-x: clip;
+}
+
+/* Celu: la frase del filtro en dos renglones escalonados */
+@media (max-width: 560px) {
+  .portada .fb .fr {
+    display: grid !important;
+    grid-template-columns: auto;
+    justify-content: center;
+    row-gap: 12px;
+  }
+  .portada .fb .fr .l1 {
+    justify-self: start;
+    margin-right: 28px;
+  }
+  .portada .fb .fr .l2 {
+    justify-self: end;
+    margin-left: 28px;
+  }
+  .portada .fb .fr .l1,
+  .portada .fb .fr .l2 {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 560px) {
+  .portada .fb {
+    width: calc(100% - 32px) !important;
+    max-width: 400px;
+    padding: 20px 18px !important;
+    box-sizing: border-box;
+  }
+  .portada .fb .fr {
+    font-size: 18px !important;
+    row-gap: 14px;
+  }
+  .portada .fb .fr .l1 {
+    margin-right: 34px;
+  }
+  .portada .fb .fr .l2 {
+    margin-left: 34px;
+  }
+}
+@media (max-width: 350px) {
+  .portada .fb .fr {
+    font-size: 16px !important;
+  }
+  .portada .fb .fr .l1 {
+    margin-right: 18px;
+  }
+  .portada .fb .fr .l2 {
+    margin-left: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .portada .fb {
+    width: calc(100% - 20px) !important;
+    max-width: none;
+    padding: 12px 18px !important;
+  }
+  .portada .fb .fr {
+    row-gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .portada .fb {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    margin-inline: auto !important;
+  }
+}
+@media (max-width: 560px) {
+  .portada .fb {
+    margin-inline: calc((100% - 100vw + 24px) / 2) !important;
+  }
+}
+@media (max-width: 560px) {
+  .portada .fb {
+    width: calc(100vw - 64px) !important;
+    max-width: calc(100vw - 64px) !important;
+    margin-inline: calc((100% - 100vw + 64px) / 2) !important;
+  }
+}
+
+/* Celu: la chica más grande, apoyada sobre la hoja de la biblioteca */
+@media (max-width: 560px) {
+  .portada {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: clip;
+  }
+  .portada .ilu {
+    margin-top: 18px;
+  }
+  .portada .chica {
+    max-width: none !important;
+    width: auto;
+  }
+}
+@media (max-width: 560px) {
+  .portada .ilu {
+    height: auto !important;
+    margin-bottom: 0 !important;
+    justify-content: center;
+  }
+  .portada .chica {
+    width: 122vw !important;
+    height: auto !important;
+    max-width: none !important;
+    flex: none;
+  }
+}
+@media (max-width: 560px) {
+  .portada .ilu {
+    margin-bottom: 44px !important;
+  }
+  /* hoja y buscador con la misma curva */
+  #lib > .top {
+    border-radius: 26px 26px 0 0 !important;
+  }
+  #lib .top .fi input {
+    border-radius: 26px !important;
+  }
+}
+@media (max-width: 560px) {
+  /* los libros terminan antes de la curva de la hoja, así no se ve la esquina */
+  .portada .chica {
+    width: 102vw !important;
+  }
+  #lib > .top {
+    border-radius: 22px 22px 0 0 !important;
+  }
+  #lib .top .fi input {
+    border-radius: 22px !important;
+  }
+}
+
+/* ===== Burbuja de la chica: la frase sale del dibujo ===== */
+.barra .bf {
+  display: none !important;
+}
+.portada .ilu {
+  position: relative;
+}
+.burbuja {
+  position: absolute;
+  z-index: 4;
+  pointer-events: auto;
+  width: clamp(64px, 6.4vw, 88px);
+  height: clamp(46px, 4.6vw, 62px);
+  border: 0;
+  padding: 0;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 12px 24px -12px #3b326880;
+  cursor: pointer;
+  transition:
+    scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    rotate 0.3s;
+}
+.burbuja::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  bottom: -9px;
+  width: 20px;
+  height: 18px;
+  background: #fff;
+  clip-path: polygon(30% 0, 100% 0, 0 100%);
+}
+.burbuja i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fa4da;
+}
+.burbuja:hover {
+  scale: 1.08;
+  rotate: -4deg;
+}
+.burbuja:hover i,
+.burbuja[aria-expanded='true'] i {
+  background: var(--ink);
+}
+.burbuja:focus-visible {
+  outline: 3px solid #4253ad;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .burbuja {
+    animation: flota 3.2s ease-in-out infinite;
+  }
+  @keyframes flota {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+  .burbuja i {
+    animation: punto 1.4s ease-in-out infinite;
+  }
+  .burbuja i:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  .burbuja i:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  @keyframes punto {
+    30% {
+      translate: 0 -4px;
+      opacity: 0.55;
+    }
+  }
+}
+.barra .frase.anclada {
+  position: fixed !important;
+  left: var(--fl) !important;
+  top: var(--ft) !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: var(--fw) !important;
+  transform-origin: var(--fc) 0 !important;
+}
+.barra .frase.anclada::before {
+  top: -9px !important;
+  bottom: auto !important;
+  left: calc(var(--fc) - 9px) !important;
+  right: auto !important;
+}
+@media (max-width: 560px) {
+  .burbuja {
+    width: 58px;
+    height: 42px;
+    gap: 5px;
+  }
+  .burbuja i {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+.portada .chica {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.portada .ilu:has(.chica:hover) .burbuja,
+.burbuja:hover {
+  scale: 1.1;
+  rotate: -6deg;
+}
+.portada .ilu:has(.chica:hover) .burbuja i {
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada .ilu:has(.chica:hover) .burbuja,
+  .burbuja:hover {
+    animation: menea 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes menea {
+    from {
+      rotate: -7deg;
+      translate: 0 -2px;
+    }
+    to {
+      rotate: 5deg;
+      translate: 0 -8px;
+    }
+  }
+}
+
+/* burbuja con forma de globo de diálogo */
+.burbuja {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: clamp(62px, 6vw, 84px) !important;
+  height: auto !important;
+  aspect-ratio: 120 / 104;
+}
+.burbuja::after {
+  display: none !important;
+}
+.burbuja svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px #3b326840);
+}
+.burbuja path {
+  fill: #fff;
+  transition: fill 0.2s;
+}
+.portada .ilu:has(.chica:hover) .burbuja path,
+.burbuja:hover path,
+.burbuja[aria-expanded='true'] path {
+  fill: #fffdf9;
+}
+@media (max-width: 560px) {
+  .burbuja {
+    width: 54px !important;
+  }
+}
+
+/* la burbuja se transforma en el globo de la frase: misma forma, misma colita */
+.barra .frase.anclada {
+  top: var(--fb) !important;
+  translate: 0 -100%;
+  border-radius: 28px !important;
+  transform-origin: var(--fc) 100% !important;
+}
+.barra .frase.anclada::before {
+  content: '' !important;
+  display: block !important;
+  top: auto !important;
+  bottom: -20px !important;
+  left: calc(var(--fc) - 6px) !important;
+  right: auto !important;
+  width: 30px !important;
+  height: 24px !important;
+  rotate: 0deg !important;
+  transform: none !important;
+  background: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip-path: path('M18 0C16 9 9 17 0 24C13 22 24 14 30 0Z');
+}
+.burbuja {
+  transition:
+    opacity 0.2s,
+    scale 0.25s cubic-bezier(0.3, 1.4, 0.5, 1) !important;
+}
+.burbuja[aria-expanded='true'] {
+  opacity: 0;
+  scale: 0.5 !important;
+  pointer-events: none;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .burbuja {
+    animation: flota 3.6s ease-in-out infinite !important;
+  }
+  @keyframes flota {
+    50% {
+      translate: 0 -3px;
+    }
+  }
+  .portada .ilu:has(.chica:hover) .burbuja:not([aria-expanded='true']),
+  .burbuja:hover {
+    animation: menea2 0.9s ease-in-out infinite alternate !important;
+  }
+  @keyframes menea2 {
+    from {
+      rotate: -3deg;
+      translate: 0 -1px;
+    }
+    to {
+      rotate: 2deg;
+      translate: 0 -4px;
+    }
+  }
+}
+.portada .ilu:has(.chica:hover) .burbuja,
+.burbuja:hover {
+  scale: 1.04 !important;
+}
+
+.barra .frase.anclada {
+  top: var(--ft) !important;
+  translate: none;
+  transform-origin: var(--fc) 0 !important;
+}
+.barra .frase.anclada::before {
+  bottom: auto !important;
+  top: -20px !important;
+  left: calc(var(--fc) - 8px) !important;
+  clip-path: path('M12 24C14 15 21 7 30 0C17 2 6 10 0 24Z');
+}
+.burbuja {
+  width: clamp(44px, 4.2vw, 60px) !important;
+}
+@media (max-width: 560px) {
+  .burbuja {
+    width: 40px !important;
+  }
+}
+.burbuja svg {
+  transform: rotate(24deg);
+  transform-origin: 50% 50%;
+}
+
+.frase .cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: #3b326814;
+  color: var(--ink);
+  font:
+    400 20px/1 'Instrument Sans',
+    sans-serif;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.frase .cerrar:hover {
+  background: #3b32682e;
+}
+.frase blockquote {
+  padding-right: 30px;
+}
+
+/* puntos suspensivos dentro de la burbuja, uno tras otro */
+.burbuja .pts {
+  position: absolute;
+  inset: 0;
+  rotate: 24deg;
+  pointer-events: none;
+}
+.burbuja .pts i {
+  position: absolute;
+  top: 38%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #9fa4da !important;
+  translate: -50% -50%;
+  opacity: 1;
+}
+.burbuja .pts i:nth-child(1) {
+  left: 32%;
+}
+.burbuja .pts i:nth-child(2) {
+  left: 50%;
+}
+.burbuja .pts i:nth-child(3) {
+  left: 68%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .burbuja .pts i {
+    opacity: 0;
+    animation: 1.6s linear infinite both !important;
+  }
+  .burbuja .pts i:nth-child(1) {
+    animation-name: pt1 !important;
+  }
+  .burbuja .pts i:nth-child(2) {
+    animation-name: pt2 !important;
+  }
+  .burbuja .pts i:nth-child(3) {
+    animation-name: pt3 !important;
+  }
+  @keyframes pt1 {
+    0%,
+    8% {
+      opacity: 0;
+    }
+    12%,
+    78% {
+      opacity: 1;
+    }
+    86%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes pt2 {
+    0%,
+    24% {
+      opacity: 0;
+    }
+    28%,
+    78% {
+      opacity: 1;
+    }
+    86%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes pt3 {
+    0%,
+    40% {
+      opacity: 0;
+    }
+    44%,
+    78% {
+      opacity: 1;
+    }
+    86%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+.burbuja .pts i {
+  background: #c9cbec !important;
+}
+.frase .cerrar {
+  right: 22px !important;
+  top: 16px !important;
+}
+/* Mis números: el contenido arranca como una hoja redondeada, igual que la biblioteca */
+.vj > .cap:first-of-type {
+  border-radius: 44px 44px 0 0 !important;
+  margin-top: -44px !important;
+}
+@media (max-width: 560px) {
+  .vj > .cap:first-of-type {
+    border-radius: 22px 22px 0 0 !important;
+    margin-top: -22px !important;
+  }
+  .nx:not(.vj) {
+    border-radius: 22px 22px 0 0 !important;
+  }
+}
+#el.gira {
+  width: min(78vw, 300px) !important;
+}
+@media (max-width: 560px) {
+  .nb2 {
+    gap: 8px 6px !important;
+    max-width: none;
+  }
+  .nb2 span {
+    font-size: 14.5px !important;
+    padding: 0.45em 0.8em 0.5em !important;
+    rotate: calc(var(--r) * 0.6);
+  }
+}
+@media (max-width: 560px) {
+  #fc .lbh {
+    padding-bottom: 22px !important;
+  }
+  #fc .sh {
+    margin-top: 18px !important;
+  }
+  #fc .cuerpo {
+    padding-bottom: 4px;
+  }
+}
+/* Celu: sin flechas; dos libros enteros y un tercero asomando para invitar al swipe */
+@media (max-width: 560px) {
+  .sh .ar {
+    display: none !important;
+  }
+  .sh .rw {
+    gap: 12px !important;
+    scroll-padding-inline: 16px;
+  }
+  .sh .rw > .cd:not(.an) {
+    flex: 0 0 calc((100vw - 16px - 24px) / 2.4) !important;
+    width: calc((100vw - 16px - 24px) / 2.4) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+@media (max-width: 560px) {
+  .sh .rw > .cd:not(.an) .tg .tag {
+    white-space: nowrap;
+    font-size: 11.5px !important;
+    padding: 3px 8px !important;
+  }
+  .sh .rw > .cd:not(.an) .tg {
+    gap: 4px !important;
+  }
+}
+@media (max-width: 350px) {
+  .sh .rw > .cd:not(.an) .tg .tag {
+    white-space: normal;
+    font-size: 10.5px !important;
+    padding: 3px 7px !important;
+  }
+  .sh .rw > .cd:not(.an) .nt {
+    overflow-wrap: anywhere;
+    font-size: 14px !important;
+  }
+}
+@media (max-width: 560px) {
+  #fc .sh {
+    padding-top: 40px !important;
+  }
+}
+@media (max-width: 560px) {
+  #fc .sh > header {
+    padding-left: 24px !important;
+  }
+}

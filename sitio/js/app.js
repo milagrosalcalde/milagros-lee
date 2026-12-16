@@ -1182,10 +1182,50 @@
               .filter((s) => s.length > 24 && s.length < 175)
               .map((s) => [s, b]) || [],
         ));
+      const bu = $('burbuja');
       const cierra = () => {
         fx.hidden = true;
+        fx.classList.remove('anclada');
         bf.setAttribute('aria-expanded', 'false');
+        bu.setAttribute('aria-expanded', 'false');
       };
+      // la burbuja sale de la cabeza de la chica: se ubica sobre el dibujo
+      const ubica = () => {
+        const s = document.querySelector('.portada .chica'),
+          il = bu.parentElement;
+        if (!s || !il.offsetWidth) return;
+        const a = s.getBoundingClientRect(),
+          b = il.getBoundingClientRect();
+        bu.style.left = ((a.left - b.left + a.width * 0.64) / b.width) * 100 + '%';
+        bu.style.top = ((a.top - b.top + a.height * 0.02) / b.height) * 100 + '%';
+      };
+      new ResizeObserver(ubica).observe(document.querySelector('.portada .ilu'));
+      addEventListener('hashchange', () => setTimeout(ubica, 60));
+      // el globo con la frase se abre al lado de la burbuja
+      // el globo abierto queda centrado en la página, debajo de la cara, con la colita hacia ella
+      const ancla = () => {
+        const c = document.querySelector('.portada .chica').getBoundingClientRect(),
+          w = Math.min(460, innerWidth - (innerWidth <= 560 ? 56 : 24)),
+          l = (innerWidth - w) / 2,
+          cara = c.left + c.width * 0.5;
+        fx.classList.add('anclada');
+        fx.style.setProperty('--fl', l + 'px');
+        fx.style.setProperty('--ft', c.top + c.height * 0.24 + 'px');
+        fx.style.setProperty('--fw', w + 'px');
+        fx.style.setProperty('--fc', Math.max(36, Math.min(w - 36, cara - l)) + 'px');
+      };
+      bu.onclick = (e) => {
+        e.stopPropagation();
+        if (!fx.hidden) return cierra();
+        bf.onclick();
+        ancla();
+        bu.setAttribute('aria-expanded', 'true');
+      };
+      // toda la chica abre la frase, igual que la burbuja
+      document.querySelector('.portada .chica').addEventListener('click', (e) => bu.onclick(e));
+      addEventListener('scroll', () => fx.classList.contains('anclada') && !fx.hidden && cierra(), {
+        passive: true,
+      });
       const tira = () => {
         const F = frases();
         if (!F.length) return;
@@ -1194,7 +1234,7 @@
         while (F.length > 1 && i == ult);
         ult = i;
         const [s, b] = F[i];
-        fx.innerHTML = `<blockquote>“${esc(s)}”</blockquote><p><span>sobre <button class="lk" data-id="${b.id}">${esc(b.t)}</button></span><button class="otra">Otra</button></p>`;
+        fx.innerHTML = `<button class="cerrar" type="button" aria-label="Cerrar la frase">×</button><blockquote>“${esc(s)}”</blockquote><p><span>sobre <button class="lk" data-id="${b.id}">${esc(b.t)}</button></span><button class="otra">Otra</button></p>`;
         fx.hidden = false;
         bf.setAttribute('aria-expanded', 'true');
         fx.style.animation = 'none';
@@ -1222,6 +1262,10 @@
       };
       fx.onclick = (e) => {
         e.stopPropagation();
+        if (e.target.closest('.cerrar')) {
+          cierra();
+          return;
+        }
         if (e.target.closest('.otra')) tira();
         const l = e.target.closest('.lk');
         if (l) {
@@ -1262,6 +1306,11 @@
         E = $('el');
       const aj = () => {
         if ($('lib').hidden) return;
+        if (innerWidth <= 560) {
+          // en el celu el dibujo es más grande que la pantalla y se corta a los costados
+          P.style.setProperty('--ih', Math.round((innerWidth * 1.22) / 1.328) + 'px');
+          return;
+        }
         const top = E.offsetTop + E.offsetHeight + 14,
           H = P.clientHeight,
           h = Math.min(
