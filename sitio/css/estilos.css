@@ -5092,3 +5092,22 @@ blockquote,
     width: 72px !important;
   }
 }
+@media (max-width: 760px) {
+  .riel {
+    left: 24px !important;
+  }
+  .vj .cap {
+    padding-left: 56px !important;
+  }
+}
+@media (max-width: 760px) {
+  .riel {
+    left: 32px !important;
+  }
+  .vj .cap {
+    padding-left: 62px !important;
+  }
+}
+.nro.ceja::before {
+  display: none !important;
+}
