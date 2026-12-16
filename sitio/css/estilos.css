@@ -5111,3 +5111,37 @@ blockquote,
 .nro.ceja::before {
   display: none !important;
 }
+/* Celu: la frase del filtro nunca se sale del contenedor */
+@media (max-width: 560px) {
+  .portada .fb .fr .l1 {
+    margin-right: min(34px, 6vw) !important;
+  }
+  .portada .fb .fr .l2 {
+    margin-left: min(34px, 6vw) !important;
+  }
+  .portada .fb .fr {
+    max-width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .portada .fb .fr,
+  .portada .fb .fr .bk2 {
+    font-size: 15.5px !important;
+  }
+  .portada .fb .fr .bk2 {
+    padding-inline: 0.55em !important;
+  }
+  .portada .fb {
+    padding-inline: 12px !important;
+  }
+}
+@media (max-width: 340px) {
+  .portada .fb .fr,
+  .portada .fb .fr .bk2 {
+    font-size: 14px !important;
+  }
+  .portada .fb .fr .l1,
+  .portada .fb .fr .l2 {
+    margin-inline: 0 !important;
+  }
+}
