@@ -11,7 +11,7 @@
     {
       id: 'chicle',
       n: 'Chicle',
-      fo: '#ffb8d9',
+      fo: '#ffc9e2',
       ro: '#f468bb',
       li: '#f5822f',
       pat: '#fab80b',
@@ -94,7 +94,7 @@
       '--cfin',
       ...[0, 1, 2, 3, 4, 5, 6].map((i) => '--c' + i),
     ].forEach((k) => (k in v ? r.setProperty(k, v[k]) : r.removeProperty(k)));
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', q ? q.fo : '#ffb8d9');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', q ? q.fo : '#ffc9e2');
   }
   // piel: [base, sombra, rubor]; pelo: [principal, reflejo]
   const PIELES = [
