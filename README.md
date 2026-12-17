@@ -1,12 +1,47 @@
-# Milagros lee
+# Yo leo · Milagros lee
 
-Mi biblioteca personal de lectura: lo que estoy leyendo, lo que leí y lo que me espera en la pila. Todos los días se actualiza sola con los datos de mi cuenta de [Hardcover](https://hardcover.app).
+**Yo leo** sirve para armar tu propia biblioteca de lectura en un minuto. Elegís tu nombre, un personaje y una paleta, y subís tu exportación de **Goodreads** o **Hardcover**. Tus libros aparecen en estantes, con filtros por género y mood, una página para cada libro y tus números del año.
 
-**[Ver el sitio →](https://milagrosalcalde.github.io/milagros-lee/)**
+**[Armá la tuya →](https://milagrosalcalde.github.io/milagros-lee/)** · **[Mirá la de Milagros →](https://milagrosalcalde.github.io/milagros-lee/milagros/)**
 
 ![Portada de Milagros lee: una chica ilustrada leyendo sentada sobre una pila de libros, con el filtro «Quiero leer de todo para lo que pinte»](docs/portada.webp)
 
-## Qué tiene
+## Tres formas de cargar tus libros
+
+| Opción | Cómo se actualiza | Dónde quedan tus datos |
+| --- | --- | --- |
+| **Goodreads** | Volvés a subir el CSV cuando quieras | Solo en tu navegador |
+| **Hardcover** | Volvés a subir el CSV cuando quieras | Solo en tu navegador |
+| **Hardcover + GitHub** | Sola, todos los días | En tu propia copia de este repo |
+
+Con Goodreads o Hardcover no hay servidor ni cuentas. El archivo se lee en tu navegador, y las tapas y los géneros se completan con [Open Library](https://openlibrary.org).
+
+### Hardcover + GitHub: tu propia copia que se actualiza sola
+
+1. Tocá **Use this template** arriba en este repo para crear tu copia.
+2. En Hardcover, entrá a [hardcover.app/account/api](https://hardcover.app/account/api) y copiá tu token.
+3. En tu copia, andá a **Settings → Secrets and variables → Actions → New repository secret**. Ponele de nombre `HARDCOVER_TOKEN` y pegá tu token como valor.
+4. En **Settings → Pages**, elegí **GitHub Actions** como origen.
+5. Editá `yoleo/config.json` con tu nombre, personaje y paleta:
+
+   ```json
+   { "nombre": "Ana", "personaje": "chica", "paleta": "chicle", "piel": 1, "pelo": 3 }
+   ```
+
+   - `personaje`: `chica`, `chico`, `c` o `d` (las opciones A, B, C y D).
+   - `paleta`: `chicle`, `lavanda`, `durazno` o `azul`.
+   - `piel`: de `0` (muy clara) a `3` (oscura).
+   - `pelo`: `0` rubio, `1` colorado, `2` castaño claro, `3` oscuro.
+
+La primera vez que corre, el workflow borra de tu copia los libros y ajustes de Milagros. Después trae tus libros de Hardcover todos los días y publica tu biblioteca en `https://<tu-usuario>.github.io/<tu-repo>/`.
+
+> **Tu token es privado.** Queda guardado solo como secreto en tu GitHub y nadie más lo ve: el workflow lo usa para leer tu biblioteca. No lo pegues en ningún otro lado: ni en el código, ni en un issue, ni en un chat.
+
+## Milagros lee
+
+[Mi biblioteca personal de lectura](https://milagrosalcalde.github.io/milagros-lee/milagros/): lo que estoy leyendo, lo que leí y lo que me espera en la pila. Todos los días se actualiza sola con los datos de mi cuenta de [Hardcover](https://hardcover.app). Quien la visita puede cambiar el personaje y la paleta con el botón de abajo a la derecha.
+
+### Qué tiene
 
 - **Biblioteca en estantes.** Libros agrupados en Leyendo ahora, Pendientes, Leídos por año y Olvidados, con un buscador por título o autor.
 - **Filtro con voz propia.** «Quiero leer *de todo* para *lo que pinte*»: se elige un género y un mood, o se deja que decida el azar.
@@ -18,29 +53,36 @@ Mi biblioteca personal de lectura: lo que estoy leyendo, lo que leí y lo que me
 | --- | --- | --- |
 | ![Estantes de la biblioteca](docs/biblioteca.webp) | ![Página de un libro](docs/libro.webp) | ![Capítulos de Mis números](docs/numeros.webp) |
 
-## Cómo funciona
+### Cómo funciona
 
 ```mermaid
 flowchart LR
   H[Hardcover<br>API GraphQL] -->|todos los días y en cada push| A[GitHub Actions<br>scripts/traer.mjs]
   D[datos/*.json<br>ajustes a mano] --> A
   A -->|libros.json + tapas en WebP| S[sitio/]
-  S --> P[GitHub Pages]
+  Y[yoleo/] --> P[GitHub Pages]
+  S -->|/milagros/| P
 ```
 
 1. Un workflow de GitHub Actions corre todos los días y cada vez que subo un cambio.
 2. `scripts/traer.mjs` consulta mi cuenta de Hardcover, cruza los datos con los ajustes de `datos/` y guarda todo en `sitio/libros.json`. Las tapas nuevas las baja y las convierte a WebP con [sharp](https://sharp.pixelplumbing.com).
 3. `scripts/moods.mjs` traduce los géneros y moods que votan los lectores a mis categorías. Solo se queda con los que tienen votos de verdad.
-4. El sitio se publica en GitHub Pages. Si Hardcover falla, se publica lo último guardado y el workflow avisa.
+4. Se publica en GitHub Pages: Yo leo en la principal y Milagros lee en `/milagros/`. Si Hardcover falla, se publica lo último guardado y el workflow avisa.
 
 El sitio es HTML, CSS y JavaScript sin frameworks ni paso de compilación. El scroll suave usa [Lenis](https://github.com/darkroomengineering/lenis), las transiciones entre secciones usan la View Transitions API y las animaciones de scroll son CSS. Todo respeta la preferencia de movimiento reducido.
 
 ## Estructura
 
 ```
-sitio/                 lo que se publica
+yoleo/                 Yo leo (la principal)
+  index.html           bienvenida y biblioteca de quien la arma
+  css/bienvenida.css
+  js/importar.js       lee los CSV de Goodreads y Hardcover
+  config.json          nombre, personaje y paleta de una copia propia
+sitio/                 Milagros lee (se publica en /milagros/)
   index.html
   css/estilos.css
+  js/personaje.js      panel de personaje y paleta
   js/app.js            estantes, filtros, página de libro y Mis números
   js/lenis.min.js      scroll suave (MIT)
   fuentes/             Funnel Display e Instrument Sans

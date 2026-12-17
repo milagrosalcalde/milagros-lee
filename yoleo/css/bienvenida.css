@@ -1,0 +1,1580 @@
+/* Yo leo: bienvenida, personaje elegido y colores de cada persona */
+:root {
+  --ropa: #f468bb;
+}
+.chica .ro {
+  fill: var(--ropa);
+  transition: fill 0.3s;
+}
+/* el chico: la pila de libros llega al borde del dibujo */
+.portada .chica.chico {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chico .cab {
+    transform-origin: 530px 140px;
+  }
+  .chico .lee {
+    transform-origin: 430px 300px;
+  }
+  .chico .lee {
+    animation-name: libroChico;
+  }
+  @keyframes libroChico {
+    45% {
+      rotate: -1.2deg;
+    }
+  }
+}
+
+/* barra: botón para cambiar la biblioteca */
+.barra .aj {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin-left: 6px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
+  transition:
+    background 0.2s,
+    rotate 0.3s;
+  flex: none;
+}
+.barra .aj:hover {
+  background: color-mix(in srgb, var(--pink) 68%, #fff);
+  rotate: -8deg;
+}
+.barra .aj svg {
+  width: 18px;
+  height: 18px;
+}
+.aviso {
+  max-width: 720px;
+  margin: 12px auto;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fbe3a0;
+  text-align: center;
+}
+
+/* ===== bienvenida ===== */
+body.bienvenida .barra,
+body.bienvenida .abajo {
+  display: none !important;
+}
+body.bienvenida {
+  background: var(--pink);
+}
+#bv {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  background: var(--pink);
+  transition: background 0.3s;
+}
+.bvf {
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 4vw, 56px);
+  display: grid;
+  align-content: center;
+  gap: 22px;
+}
+.bvh {
+  display: grid;
+  gap: 10px;
+}
+.bvm {
+  margin: 0;
+  font:
+    600 20px/1 'Funnel Display',
+    system-ui,
+    sans-serif;
+}
+#bv h1 {
+  font-size: clamp(36px, 5vw, 56px);
+}
+.bvi {
+  margin: 0;
+  max-width: 46ch;
+}
+.bvi a {
+  color: inherit;
+  font-weight: 650;
+}
+#bvform {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+}
+.paso {
+  margin: 0;
+  border: 0;
+  background: #fffdf9;
+  border-radius: 24px;
+  padding: 18px 20px 20px;
+  display: grid;
+  gap: 10px;
+}
+.pt {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    600 20px/1.1 'Funnel Display',
+    system-ui,
+    sans-serif;
+}
+.pt b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  flex: none;
+}
+#bvn,
+.meta input {
+  width: 100%;
+  font-size: 17px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--pink) 60%, #fff);
+  background: #fff;
+}
+#bvn:focus,
+.meta input:focus {
+  outline: 3px solid #4253ad;
+  outline-offset: 1px;
+}
+.ay {
+  margin: 0;
+  font-size: 14px;
+}
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.seg label,
+.sw label {
+  cursor: pointer;
+  position: relative;
+}
+.seg input,
+.sw input,
+.drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.seg span {
+  display: block;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--pink) 30%, #fff);
+  font-weight: 650;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.seg label:hover span {
+  background: color-mix(in srgb, var(--pink) 60%, #fff);
+}
+.seg input:checked + span {
+  background: var(--ink);
+  color: #fff;
+}
+.seg input:focus-visible + span,
+.sw input:focus-visible + span {
+  outline: 3px solid #4253ad;
+  outline-offset: 2px;
+}
+.sl {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.sw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sw label {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 2px #3b326822;
+  transition: scale 0.2s;
+}
+.sw label:hover {
+  scale: 1.08;
+}
+.sw label:has(input:checked) {
+  box-shadow:
+    0 0 0 3px #fffdf9,
+    0 0 0 6px var(--ink);
+}
+.sw .vh {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  color: transparent;
+  overflow: hidden;
+}
+.como {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 15px;
+  display: grid;
+  gap: 4px;
+}
+.como a {
+  color: inherit;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.drop {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  padding: 16px;
+  text-align: center;
+  border-radius: 18px;
+  border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  background: color-mix(in srgb, var(--pink) 18%, #fff);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.drop:hover,
+.drop.sobre {
+  background: color-mix(in srgb, var(--pink) 40%, #fff);
+  border-color: var(--ink);
+}
+.drop:focus-within {
+  outline: 3px solid #4253ad;
+  outline-offset: 2px;
+}
+.drop.listo {
+  border-style: solid;
+  border-color: var(--ink);
+}
+.drop b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.meta {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.meta small {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.meta input {
+  max-width: 140px;
+}
+.err {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+  color: #b0124f;
+  font-weight: 650;
+}
+.acc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.ir {
+  padding: 15px 28px;
+  border-radius: 40px;
+  background: var(--ink);
+  color: #fff;
+  font:
+    600 19px/1 'Funnel Display',
+    system-ui,
+    sans-serif;
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+.ir:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #3b326833;
+}
+.ir:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  translate: none;
+  box-shadow: none;
+}
+.vo {
+  padding: 13px 20px;
+  border-radius: 40px;
+  font-weight: 650;
+  background: #fffdf9;
+}
+.prog {
+  display: grid;
+  gap: 8px;
+}
+.prog p {
+  margin: 0;
+  font-weight: 650;
+}
+.prog .bar {
+  height: 12px;
+  border-radius: 10px;
+  background: #fffdf9;
+  overflow: hidden;
+}
+.prog .bar i {
+  display: block;
+  height: 100%;
+  width: 3%;
+  background: var(--ink);
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+.bvv {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  justify-items: center;
+  padding: 40px 24px 0;
+  overflow: hidden;
+}
+.bvlogo {
+  align-self: start;
+  font:
+    600 clamp(40px, 5.4vw, 76px)/1 'Funnel Display',
+    system-ui,
+    sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin-top: 6vh;
+}
+.bvil {
+  width: 100%;
+  max-width: 700px;
+  align-self: end;
+}
+.bvil .chica {
+  width: 100%;
+  height: auto;
+  display: block;
+  translate: 0 4.13%;
+}
+.bvil .chica.chico {
+  translate: 0 0;
+}
+@media (max-width: 860px) {
+  #bv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bvv {
+    position: relative;
+    height: auto;
+    order: -1;
+    padding: 28px 0 0;
+  }
+  .bvlogo {
+    margin-top: 0;
+    font-size: clamp(34px, 10vw, 56px);
+  }
+  .bvil {
+    max-width: 520px;
+    width: 92vw;
+    margin-top: 12px;
+  }
+  .bvf {
+    padding-top: 8px;
+    background: var(--pink);
+  }
+  #bvform {
+    max-width: none;
+  }
+}
+.barra .logo {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40vw;
+}
+@media (max-width: 400px) {
+  .barra .logo {
+    max-width: 30vw;
+  }
+  .barra .aj {
+    width: 34px;
+    height: 34px;
+    margin-left: 2px;
+  }
+}
+@media (max-width: 430px) {
+  .barra .logo {
+    max-width: 31vw;
+  }
+}
+/* que el título de cada paso quede adentro de la tarjeta blanca */
+fieldset.paso > legend.pt {
+  float: left;
+  width: 100%;
+  margin: 0 0 2px;
+}
+fieldset.paso > legend.pt + * {
+  clear: both;
+}
+@media (max-width: 400px) {
+  .paso {
+    padding: 16px 16px 18px;
+  }
+  .sw {
+    gap: 8px;
+  }
+  .sw label {
+    width: 38px;
+    height: 38px;
+  }
+}
+/* vista previa: el dibujo entero, subido y centrado debajo del nombre */
+@media (min-width: 861px) {
+  .bvv {
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: start;
+    gap: clamp(16px, 4vh, 44px);
+    padding: 40px 32px;
+  }
+  .bvlogo {
+    margin-top: 0;
+  }
+  .bvil {
+    align-self: start;
+    max-width: min(640px, 100%, calc((100svh - 220px) * 1.3));
+  }
+}
+/* vista previa: avatar redondo con la cara del personaje */
+.bvv {
+  align-content: center;
+  align-items: center;
+  grid-template-rows: auto auto;
+  gap: 22px;
+}
+.bvil {
+  order: -1;
+  align-self: center;
+  width: clamp(150px, 18vw, 230px);
+  max-width: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 14px 34px #3b326826;
+}
+.bvil .chica,
+.bvil .chica.chico {
+  width: 100%;
+  height: 100%;
+  translate: none;
+}
+.bvil .fo,
+.bvil .li,
+.bvil .lee {
+  display: none;
+}
+.bvlogo {
+  align-self: center;
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .bvv {
+    padding: 32px 0 8px;
+    gap: 14px;
+  }
+  .bvil {
+    width: 132px;
+    margin: 0;
+  }
+}
+/* paletas: fondo y ropa juntos */
+.pal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pal label {
+  cursor: pointer;
+  position: relative;
+}
+.pal input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pal span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 6px 10px;
+  border-radius: 18px;
+  background: var(--f);
+  font-weight: 650;
+  font-size: 15px;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition:
+    box-shadow 0.2s,
+    translate 0.2s;
+}
+.pal i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--r);
+  box-shadow: 0 0 0 4px #fffdf9;
+}
+.pal label:hover span {
+  translate: 0 -2px;
+}
+.pal input:checked + span {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.pal input:focus-visible + span {
+  outline: 3px solid #4253ad;
+  outline-offset: 2px;
+}
+/* ===== bienvenida en dos columnas: datos a la izquierda, personaje a la derecha ===== */
+#bv {
+  display: block;
+}
+#bvform {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: none;
+  gap: 0;
+  min-height: 100svh;
+}
+.bvf {
+  gap: 16px;
+  align-content: center;
+}
+.bvf > * {
+  width: 100%;
+  max-width: 560px;
+}
+#bv .bvv {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px clamp(18px, 4vw, 56px);
+  overflow: visible;
+}
+#bv .bvil {
+  order: 0;
+  width: clamp(140px, 15vw, 200px);
+  flex: none;
+}
+#bv .bvlogo {
+  margin: 0 0 6px;
+  font-size: clamp(38px, 4.6vw, 64px);
+}
+.paso.per {
+  width: min(440px, 100%);
+}
+@media (max-height: 760px) and (min-width: 861px) {
+  #bv .bvil {
+    width: 132px;
+  }
+  #bv .bvlogo {
+    font-size: 42px;
+  }
+}
+@media (max-width: 860px) {
+  #bvform {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 18px 36px;
+  }
+  .bvf,
+  #bv .bvv {
+    display: contents;
+  }
+  .bvf > * {
+    max-width: none;
+  }
+  .bvh {
+    order: 3;
+    margin-top: 6px;
+  }
+  #bv .bvil {
+    order: 1;
+    width: 128px;
+    align-self: center;
+  }
+  #bv .bvlogo {
+    order: 2;
+    align-self: center;
+    font-size: clamp(34px, 10vw, 52px);
+  }
+  .bvf > div.paso {
+    order: 4;
+  }
+  .paso.per {
+    order: 5;
+    width: 100%;
+  }
+  .bvf > fieldset.paso {
+    order: 6;
+  }
+  .err {
+    order: 7;
+  }
+  .acc {
+    order: 8;
+  }
+  .prog {
+    order: 9;
+  }
+}
+/* el avatar vive dentro de la tarjeta del personaje */
+.paso.per {
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.paso.per > legend.pt {
+  justify-content: center;
+}
+.paso.per .seg {
+  justify-content: center;
+}
+.paso.per .sl,
+.paso.per .pal {
+  width: 100%;
+}
+#bv .paso.per .bvil {
+  order: 0;
+  width: clamp(120px, 12vw, 168px);
+  margin: 4px auto 2px;
+  box-shadow:
+    0 0 0 6px var(--pink),
+    0 12px 28px #3b326822;
+  transition: box-shadow 0.3s;
+}
+#bv .bvlogo {
+  order: -1;
+  margin: 0;
+}
+@media (max-height: 760px) and (min-width: 861px) {
+  #bv .paso.per .bvil {
+    width: 112px;
+  }
+}
+@media (max-width: 860px) {
+  #bv .paso.per .bvil {
+    width: 120px;
+  }
+}
+@media (max-width: 860px) {
+  #bv .bvlogo {
+    display: none;
+  }
+}
+/* el nombre vacío se ve como una línea para completar */
+.nom.vacio {
+  display: inline-block;
+  width: 2.2em;
+  height: 0.82em;
+  border-bottom: 0.07em solid currentColor;
+  vertical-align: baseline;
+}
+/* ===== grilla de la bienvenida: dos columnas iguales, las cards alineadas ===== */
+#bv .bvf,
+#bv .bvv {
+  display: contents;
+}
+#bvform {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 32px;
+  row-gap: 16px;
+  align-content: center;
+  max-width: 1180px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(28px, 5vh, 56px) clamp(18px, 4vw, 56px);
+}
+#bvform > *,
+.bvf > *,
+#bv .bvv > * {
+  max-width: none;
+  width: auto;
+  margin: 0;
+}
+.bvh {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 8px;
+}
+#bv .bvlogo {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  text-align: left;
+  padding-bottom: 8px;
+  line-height: 1;
+  font-size: clamp(44px, 5vw, 68px);
+}
+.bvf > div.paso {
+  grid-column: 1;
+  grid-row: 2;
+}
+.bvf > fieldset.paso {
+  grid-column: 1;
+  grid-row: 3;
+}
+.paso.per {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  justify-items: stretch;
+  text-align: left;
+  align-content: start;
+}
+.paso.per > legend.pt {
+  justify-content: flex-start;
+}
+.paso.per .seg {
+  justify-content: flex-start;
+}
+#bv .paso.per .bvil {
+  justify-self: center;
+  margin: 6px 0 8px;
+}
+.acc {
+  grid-column: 1;
+  grid-row: 4;
+}
+.err,
+.prog {
+  grid-column: 1 / -1;
+}
+@media (max-width: 860px) {
+  #bvform {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 36px;
+    gap: 14px;
+    min-height: 0;
+  }
+  #bv .bvlogo {
+    display: none;
+  }
+}
+/* el "______ lee" grande vive dentro de la card del nombre */
+.bvh {
+  grid-column: 1 / -1;
+}
+#bv div.paso .bvlogo {
+  display: block;
+  grid-column: auto;
+  grid-row: auto;
+  padding: 6px 0 0;
+  text-align: left;
+  font-size: clamp(36px, 3.6vw, 48px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+  #bv div.paso .bvlogo {
+    display: block;
+    font-size: clamp(32px, 9vw, 42px);
+  }
+}
+#bv div.paso .bvlogo {
+  order: 0;
+}
+/* el avatar ocupa el espacio libre de la card y queda centrado */
+.paso.per {
+  grid-template-rows: auto 1fr auto auto auto;
+}
+#bv .paso.per .bvil {
+  align-self: center;
+}
+/* avatar más grande: llena el espacio libre de la card */
+#bv .paso.per .bvil,
+#bv .paso.per .bvil {
+  width: clamp(190px, 19vw, 270px);
+}
+@media (max-height: 760px) and (min-width: 861px) {
+  #bv .paso.per .bvil {
+    width: clamp(180px, 17vw, 240px);
+  }
+}
+@media (max-width: 860px) {
+  #bv .paso.per .bvil {
+    width: min(180px, 48vw);
+  }
+}
+/* "Tus libros": contenido arriba y la zona para subir el archivo ocupa lo que sobra */
+.bvf > fieldset.paso {
+  grid-template-rows: auto auto auto 1fr;
+  align-content: stretch;
+}
+@media (max-width: 860px) {
+  .bvf > fieldset.paso {
+    order: 5;
+  }
+  .paso.per {
+    order: 6;
+  }
+}
+/* el texto de bienvenida sigue de largo, sin cortar a la fuerza */
+.bvi {
+  max-width: none;
+}
+/* botón final centrado debajo de las dos columnas */
+.acc {
+  grid-column: 1 / -1;
+  justify-content: center;
+  margin-top: 8px;
+}
+@media (max-width: 860px) {
+  .acc {
+    align-self: stretch;
+  }
+}
+/* adornos alrededor del avatar */
+#bv .paso.per .bvav {
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  width: clamp(190px, 19vw, 270px);
+  margin: 6px 0 8px;
+}
+@media (max-height: 760px) and (min-width: 861px) {
+  #bv .paso.per .bvav {
+    width: clamp(180px, 17vw, 240px);
+  }
+}
+@media (max-width: 860px) {
+  #bv .paso.per .bvav {
+    width: min(180px, 48vw);
+  }
+}
+#bv .paso.per .bvav .bvil {
+  width: 100%;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.bvdeco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bvdeco .ad {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+}
+.bvdeco .n1 {
+  width: 50%;
+  left: -44%;
+  top: 20%;
+}
+.bvdeco .n2 {
+  width: 44%;
+  right: -40%;
+  top: 58%;
+  z-index: 2;
+}
+.bvdeco .b1 {
+  width: 15%;
+  right: -12%;
+  top: 0;
+}
+.bvdeco .b2 {
+  width: 10%;
+  left: -16%;
+  top: 66%;
+}
+.bvdeco .b3 {
+  width: 8%;
+  right: -26%;
+  top: 34%;
+}
+.bvdeco .d1 {
+  width: 4%;
+  left: -6%;
+  top: 6%;
+}
+.bvdeco .d2 {
+  width: 4%;
+  right: 2%;
+  bottom: -6%;
+}
+.bvdeco .d3 {
+  width: 3.5%;
+  left: -26%;
+  top: 54%;
+}
+.bvdeco .d4 {
+  width: 3.5%;
+  right: -30%;
+  top: 18%;
+}
+.bvdeco .li {
+  width: 40%;
+  left: -30%;
+  bottom: -8%;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bvdeco .b1,
+  .bvdeco .b2,
+  .bvdeco .b3 {
+    animation: titila 2.6s ease-in-out infinite;
+  }
+  .bvdeco .b2 {
+    animation-delay: -0.9s;
+  }
+  .bvdeco .b3 {
+    animation-delay: -1.7s;
+  }
+  .bvdeco .n1,
+  .bvdeco .n2 {
+    animation: nube 7s ease-in-out infinite alternate;
+  }
+  .bvdeco .n2 {
+    animation-delay: -3s;
+  }
+  @keyframes titila {
+    50% {
+      scale: 0.7;
+      opacity: 0.6;
+    }
+  }
+  @keyframes nube {
+    to {
+      translate: 8px 0;
+    }
+  }
+}
+/* los adornos toman los colores de la paleta elegida */
+.bvdeco .n1 path,
+.bvdeco .n2 path {
+  fill: var(--pink);
+  transition: fill 0.3s;
+}
+.bvdeco .b1 path,
+.bvdeco .b2 path,
+.bvdeco .b3 path,
+.bvdeco .d1 path,
+.bvdeco .d3 path {
+  fill: var(--ropa);
+  transition: fill 0.3s;
+}
+.bvdeco .d2 path,
+.bvdeco .d4 path {
+  fill: color-mix(in srgb, var(--pink) 70%, #3b3268);
+  transition: fill 0.3s;
+}
+.bvdeco .n1 {
+  width: 56%;
+  left: -46%;
+  top: 16%;
+}
+.bvdeco .n2 {
+  width: 50%;
+  right: -42%;
+  top: 60%;
+}
+.bvdeco .b1 {
+  width: 17%;
+  right: -14%;
+  top: -2%;
+}
+.bvdeco .b2 {
+  width: 12%;
+  left: -20%;
+  top: 64%;
+}
+.bvdeco .b3 {
+  width: 9%;
+  right: -28%;
+  top: 36%;
+}
+.bvdeco .d1 {
+  width: 5.5%;
+  left: -8%;
+  top: 4%;
+}
+.bvdeco .d2 {
+  width: 5%;
+  right: 4%;
+  bottom: -7%;
+}
+.bvdeco .d3 {
+  width: 4.5%;
+  left: -30%;
+  top: 50%;
+}
+.bvdeco .d4 {
+  width: 4.5%;
+  right: -32%;
+  top: 16%;
+}
+.bvdeco .li {
+  width: 50%;
+  left: -36%;
+  bottom: -6%;
+}
+.bvdeco .li {
+  bottom: 4%;
+}
+/* puntitos: cada paleta tiene sus cuatro colores, en el dibujo y alrededor del avatar */
+.chica path[data-pu='0'],
+.bvdeco .ad path[data-pu='0'] {
+  fill: var(--pu0, #ee218f);
+}
+.chica path[data-pu='1'],
+.bvdeco .ad path[data-pu='1'] {
+  fill: var(--pu1, #f3be25);
+}
+.chica path[data-pu='2'],
+.bvdeco .ad path[data-pu='2'] {
+  fill: var(--pu2, #8a6fe0);
+}
+.chica path[data-pu='3'],
+.bvdeco .ad path[data-pu='3'] {
+  fill: var(--pu3, #ff8a5c);
+}
+.chica path[data-pu],
+.bvdeco .ad path[data-pu] {
+  transition: fill 0.3s;
+}
+/* libro abierto, con los reflejos del color del fondo */
+.bvdeco .la {
+  width: 46%;
+  left: -38%;
+  bottom: 2%;
+  z-index: 2;
+  rotate: -6deg;
+}
+.bvdeco .la .lt {
+  fill: color-mix(in srgb, var(--pink) 75%, #fff);
+  transition: fill 0.3s;
+}
+.bvdeco .la {
+  width: 40%;
+  left: -46%;
+  bottom: 0;
+}
+.bvdeco .b2 {
+  left: -24%;
+  top: 2%;
+}
+/* libro cerrado de la ilustración de libros sueltos, del color de la ropa */
+.bvdeco .la {
+  width: 38%;
+  left: -42%;
+  bottom: 2%;
+  rotate: 0deg;
+}
+.bvdeco .la .lc {
+  fill: var(--ropa);
+  transition: fill 0.3s;
+}
+.bvdeco .la .ls {
+  fill: color-mix(in srgb, var(--ropa) 80%, #3b3268);
+  transition: fill 0.3s;
+}
+/* opción Hardcover + GitHub: solo instrucciones, sin archivo */
+#bv.gh .drop {
+  display: none;
+}
+.como code {
+  font-size: 13px;
+  background: color-mix(in srgb, var(--pink) 30%, #fff);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
+.como li:last-child:nth-child(5) {
+  list-style: none;
+  margin: 6px 0 0 -22px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--pink) 25%, #fff);
+  font-size: 14px;
+}
+#bvgh {
+  display: none;
+  text-decoration: none;
+}
+#bv.gh #bvgh {
+  display: inline-block;
+}
+#bv.gh #bvok {
+  display: none;
+}
+/* libro flotante: más grande, pegado al avatar y de un color distinto a la ropa */
+.bvdeco .la {
+  width: 46%;
+  left: -32%;
+  bottom: 0;
+}
+.bvdeco .la .lc {
+  fill: var(--libro, #626abc);
+}
+.bvdeco .la .ls {
+  fill: color-mix(in srgb, var(--libro, #626abc) 80%, #211a3d);
+}
+/* marco del avatar: gris y fino */
+#bv .paso.per .bvil {
+  box-shadow:
+    0 0 0 2px #dcd9e3,
+    0 12px 28px #3b326818;
+}
+/* las tres fuentes de libros en una sola fila */
+.seg.fu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.seg.fu label {
+  display: grid;
+}
+.seg.fu span {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 10px 6px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .seg.fu span {
+    white-space: normal;
+    border-radius: 16px;
+    font-size: 14.5px;
+  }
+}
+@media (max-width: 1180px) {
+  .seg.fu span {
+    white-space: normal;
+    border-radius: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .seg.fu span {
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+}
+.bvdeco .la {
+  left: -20%;
+  bottom: -2%;
+}
+/* nubes celestitas en todas las paletas */
+.bvdeco .n1 path,
+.bvdeco .n2 path {
+  fill: #c9e4f7;
+}
+/* brillos gris claro en todas las paletas */
+.bvdeco .b1 path,
+.bvdeco .b2 path,
+.bvdeco .b3 path {
+  fill: #d9d7df;
+}
+/* las tres opciones en una línea, cada una con su ancho */
+.seg.fu {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.seg.fu label {
+  display: block;
+  flex: 1 1 auto;
+}
+.seg.fu span,
+.seg.fu span {
+  display: block;
+  white-space: nowrap;
+  border-radius: 30px;
+  padding: 10px 14px;
+  font-size: 15px;
+  text-align: center;
+}
+.seg.fu .lgo {
+  font-style: normal;
+}
+@media (max-width: 1180px) {
+  .seg.fu span {
+    white-space: nowrap;
+    border-radius: 30px;
+    padding: 10px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 861px), (max-width: 430px) {
+  .seg.fu .lgo {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .seg.fu span {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+}
+/* al cambiar de opción nada se mueve: la grilla arranca arriba, el ancho no cambia por la barra
+   de scroll y la card de personaje mantiene su alto; solo "Tus libros" se alarga */
+html {
+  scrollbar-gutter: stable;
+}
+#bvform {
+  align-content: start;
+}
+.paso.per {
+  align-self: start;
+}
+@media (max-width: 860px) {
+  .paso.per {
+    align-self: stretch;
+  }
+}
+/* la card de personaje mide lo mismo que "¿Cómo te llamás?" + "Tus libros" */
+@media (min-width: 861px) {
+  .paso.per {
+    align-self: stretch;
+  }
+}
+/* opción GitHub: el espacio de abajo explica por qué elegirla */
+.ghx {
+  display: none;
+}
+#bv.gh .ghx {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pink) 22%, #fff);
+}
+.ght {
+  margin: 0;
+  font:
+    600 17px/1.2 'Funnel Display',
+    system-ui,
+    sans-serif;
+}
+.ghx ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.ghx li {
+  position: relative;
+  padding-left: 20px;
+}
+.ghx li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ropa);
+}
+/* el recuadro solo ocupa el lugar que ya sobra: no le suma alto a la card */
+.ghw {
+  display: none;
+}
+#bv.gh .ghw {
+  display: block;
+  position: relative;
+  min-height: 0;
+  container-type: size;
+}
+#bv.gh .ghx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+@container (max-height: 150px) {
+  .ghx li:nth-child(3) {
+    display: none;
+  }
+}
+@container (max-height: 104px) {
+  .ghx li:nth-child(2) {
+    display: none;
+  }
+}
+@container (max-height: 70px) {
+  .ghx {
+    display: none !important;
+  }
+}
+@media (max-width: 860px) {
+  /* en el celu no hay espacio sobrante: el recuadro va en el flujo, compacto */
+  #bv.gh .ghw {
+    container-type: normal;
+  }
+  #bv.gh .ghx {
+    position: static;
+  }
+}
+/* recuadro de ventajas otra vez en el flujo, pero compacto */
+#bv.gh .ghw {
+  container-type: normal;
+}
+#bv.gh .ghx {
+  position: static;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 14px;
+}
+.ghx li:nth-child(n) {
+  display: list-item;
+}
+.ghx li {
+  display: list-item !important;
+}
+#bv.gh .ghx {
+  display: grid !important;
+}
+.ght {
+  font-size: 15px;
+}
+.ghx ul {
+  font-size: 14px;
+  gap: 3px;
+}
+/* opciones C y D: sentados con el cuerpo entero sobre los libros */
+.chica .pat {
+  fill: var(--patron, #fab80b);
+  transition: fill 0.3s;
+}
+.portada .chica.pjc,
+.portada .chica.pjd {
+  translate: 0 4.13%;
+}
+/* un solo punto de giro para todas las partes de la cabeza (en las coordenadas del personaje),
+   así el pelo y las orejas no se separan */
+.pjc .cab,
+.pjd .cab,
+.pjc .lee,
+.pjd .lee {
+  transform-box: view-box;
+}
+.pjc .cab {
+  transform-origin: 290px 205px;
+}
+.pjd .cab {
+  transform-origin: 510px 180px;
+}
+.pjc .lee {
+  transform-origin: 360px 300px;
+  animation-name: libroChico;
+}
+.pjd .lee {
+  transform-origin: 430px 310px;
+  animation-name: libroChico;
+}
+.paso.per .seg {
+  flex-wrap: wrap;
+}
+/* las cuatro opciones de personaje en una fila */
+.paso.per .seg#bvp {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+#bvp label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#bvp span {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  padding: 10px 6px;
+  font-size: 15px;
+}
+@media (max-width: 1180px) {
+  #bvp span {
+    font-size: 14px;
+    padding: 10px 4px;
+  }
+}
+@media (max-width: 370px) {
+  #bvp span {
+    font-size: 12.5px;
+    padding: 9px 2px;
+  }
+}
+@media (max-width: 340px) {
+  #bvp span {
+    font-size: 11.5px;
+    padding: 9px 1px;
+  }
+}
+/* piel y pelo elegidos, en los cuatro personajes */
+.chica [data-t='p0'] {
+  fill: var(--p0, #f497a2);
+}
+.chica [data-t='p1'] {
+  fill: var(--p1, #e28493);
+}
+.chica [data-t='ru'] {
+  fill: var(--ru, #e3647a);
+}
+.chica [data-t='pe'] {
+  fill: var(--pe, #211a3d);
+}
+.chica [data-t='pe2'] {
+  fill: var(--pe2, #1f193a);
+}
+.chica [data-t] {
+  transition: fill 0.3s;
+}
+.paso.per {
+  grid-template-rows: auto 1fr repeat(8, auto);
+}
+.paso.per .sw {
+  gap: 10px;
+}
+.paso.per .sw label {
+  width: 38px;
+  height: 38px;
+}
+/* piel y pelo uno al lado del otro */
+.paso.per {
+  grid-template-rows: auto 1fr repeat(4, auto);
+}
+.tonos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+.tonos .sl {
+  margin: 0 0 8px;
+}
+.tonos .sw {
+  flex-wrap: nowrap;
+}
+@media (max-width: 1180px) {
+  .tonos .sw {
+    gap: 7px;
+  }
+  .tonos .sw label {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 430px) {
+  .tonos {
+    gap: 10px;
+  }
+  .tonos .sw {
+    gap: 5px;
+  }
+  .tonos .sw label {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 350px) {
+  .tonos .sw label {
+    width: 26px;
+    height: 26px;
+  }
+}
+/* piel y pelo ocupan el mismo ancho que las opciones y las paletas */
+.tonos {
+  gap: 24px;
+}
+.tonos .sw {
+  justify-content: space-between;
+  gap: 4px;
+}
+/* cuatro paletas en una fila */
+.pal {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pal span {
+  font-size: 14px;
+}
+@media (max-width: 430px) {
+  .pal {
+    gap: 6px;
+  }
+  .pal span {
+    font-size: 12.5px;
+    padding: 10px 2px 8px;
+  }
+  .pal i {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* libro que sostiene el personaje: color de libro de la paleta */
+.chica [data-t='lb'] {
+  fill: var(--libro, #f3be25);
+}
+.chica [data-t='lb2'] {
+  fill: color-mix(in srgb, var(--libro, #f3be25) 82%, #3b3268);
+}
+.chica [data-t='lb3'] {
+  fill: color-mix(in srgb, var(--libro, #f3be25) 72%, #fff);
+}
+
+.pjd [data-t='lb'] {
+  fill: var(--libro, #526bbd);
+}
+.pjd [data-t='lb2'] {
+  fill: color-mix(in srgb, var(--libro, #526bbd) 82%, #3b3268);
+}
+/* pantalón de D */
+.chica [data-t='pa0'] {
+  fill: var(--pant, #fab80b);
+  transition: fill 0.3s;
+}
+.chica [data-t='pa1'] {
+  fill: color-mix(in srgb, var(--pant, #fab80b) 86%, #3b3268);
+  transition: fill 0.3s;
+}

@@ -14,25 +14,49 @@ jobs:
   actualizar:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    env:
+      HARDCOVER_TOKEN: '${{ secrets.HARDCOVER_TOKEN }}'
+      ORIGINAL: "${{ github.repository == 'milagrosalcalde/milagros-lee' }}"
     steps:
       - uses: actions/checkout@v4
         with: { ref: main } # siempre lo último, aunque se relance una corrida vieja
+      # En una copia hecha con "Use this template", la primera vez se borran los libros y ajustes de Milagros.
+      - name: Vaciar la copia de la plantilla
+        if: env.ORIGINAL != 'true' && hashFiles('datos/.copia') == ''
+        run: |
+          rm -rf sitio/tapas sitio/libros.json
+          git rm -rq --ignore-unmatch docs
+          echo '[]' > datos/goodreads.json
+          for f in stickers sinopsis moods alias; do echo '{}' > datos/$f.json; done
+          touch datos/.copia
       - uses: actions/setup-node@v4
+        if: env.HARDCOVER_TOKEN != ''
         with: { node-version: 22 }
       - run: npm ci
+        if: env.HARDCOVER_TOKEN != ''
       - name: Traer libros y tapas
         id: traer
+        if: env.HARDCOVER_TOKEN != ''
         continue-on-error: true # si Hardcover falla, se publica lo último guardado
-        env: { HARDCOVER_TOKEN: '${{ secrets.HARDCOVER_TOKEN }}' }
-        run: node scripts/traer.mjs
+        run: mkdir -p sitio/tapas && node scripts/traer.mjs
       - name: Guardar cambios
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add sitio
+          git add -A sitio datos
           git diff --cached --quiet || { git commit -m 'Actualizar biblioteca' && git push; }
+      # Original: Yo leo en la principal y la biblioteca de Milagros en /milagros/.
+      # Copia: la biblioteca de quien la copió en la principal (o la bienvenida, si todavía no tiene libros).
+      - name: Armar el sitio
+        run: |
+          mkdir _site && cp -r yoleo/. _site/
+          if [ "$ORIGINAL" = true ]; then
+            cp -r sitio _site/milagros
+          elif [ -s sitio/libros.json ]; then
+            cp sitio/libros.json _site/ && cp -r sitio/tapas _site/ 2>/dev/null || true
+          fi
       - uses: actions/upload-pages-artifact@v3
-        with: { path: sitio }
+        with: { path: _site }
       - uses: actions/deploy-pages@v4
         id: deploy
       - name: Avisar si Hardcover falló
