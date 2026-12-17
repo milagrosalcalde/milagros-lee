@@ -22,6 +22,8 @@
         }
       } else scrollTo({ top: y, behavior: suave && !calm ? 'smooth' : 'auto' });
     }
+    // personaje.js elige el dibujo y avisa dónde queda la cara
+    const K = window.YOLEO_CARA || { bx: 0.64, by: 0.02, fy: 0.24, fx: 0.5, r: 1.328 };
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
     const M = {
       d: ['Thriller', '#ef2790', '#fff', 'thriller, suspenso, psicológico'],
@@ -442,7 +444,10 @@
         ];
         return `<span class="dec" aria-hidden="true">${S.map(([c, i]) => `<i class="d${(k + i) % 5}" style="--x:${((k * 37 + i * 23) % 92) + 2}%;--y:${((k * 53 + i * 31) % 84) + 6}%;--t:${3 + ((k + i) % 4)}s">${c}</i>`).join('')}</span>`;
       };
-      const BGS = ['#ffe1ee', '#fdedb6', '#d5d8f0', '#fcd7da', '#d3ecfa', '#ecdcf4', '#ffd3e6'];
+      // los fondos de cada capítulo cambian con la paleta (variables --c0 a --c6)
+      const BGS = ['#ffe1ee', '#fdedb6', '#d5d8f0', '#fcd7da', '#d3ecfa', '#ecdcf4', '#ffd3e6'].map(
+        (c, i) => `var(--c${i}, ${c})`,
+      );
       let cn = 0;
       const cap = (tit, sub, viz, cls = '') => {
         cn++;
@@ -579,7 +584,7 @@
       }
       // cierre
       caps.push(
-        `<section class="cap fin" style="--bg:#bad9f3;--z:${cn + 1}"><div class="ctx"><span class="finav"><svg viewBox="595 -12 220 220" aria-hidden="true"><use href="#cuerpo"/></svg></span><h2 class="cf">¿Y ${em('ahora')}?</h2><p class="cs">El próximo capítulo está en la pila.</p><div class="fin-b"><a class="vr" href="#biblioteca">Ir a la biblioteca</a><button class="vr2" data-modo="compacto">Ver todo junto</button></div></div></section>`,
+        `<section class="cap fin" style="--bg:var(--cfin, #bad9f3);--z:${cn + 1}"><div class="ctx"><span class="finav"><svg viewBox="595 -12 220 220" aria-hidden="true"><use href="#cuerpo"/></svg></span><h2 class="cf">¿Y ${em('ahora')}?</h2><p class="cs">El próximo capítulo está en la pila.</p><div class="fin-b"><a class="vr" href="#biblioteca">Ir a la biblioteca</a><button class="vr2" data-modo="compacto">Ver todo junto</button></div></div></section>`,
       );
       return `<section class="nu mundo" id="nu" aria-labelledby="nut">${hdr}<div class="nx vj"><div class="riel" aria-hidden="true"><span class="sen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 6.5v13"/></svg></span></div>${caps.join('')}</div></section>`;
     }
@@ -1196,8 +1201,8 @@
         if (!s || !il.offsetWidth) return;
         const a = s.getBoundingClientRect(),
           b = il.getBoundingClientRect();
-        bu.style.left = ((a.left - b.left + a.width * 0.64) / b.width) * 100 + '%';
-        bu.style.top = ((a.top - b.top + a.height * 0.02) / b.height) * 100 + '%';
+        bu.style.left = ((a.left - b.left + a.width * K.bx) / b.width) * 100 + '%';
+        bu.style.top = ((a.top - b.top + a.height * K.by) / b.height) * 100 + '%';
       };
       new ResizeObserver(ubica).observe(document.querySelector('.portada .ilu'));
       addEventListener('hashchange', () => setTimeout(ubica, 60));
@@ -1207,10 +1212,10 @@
         const c = document.querySelector('.portada .chica').getBoundingClientRect(),
           w = Math.min(460, innerWidth - (innerWidth <= 560 ? 56 : 24)),
           l = (innerWidth - w) / 2,
-          cara = c.left + c.width * 0.5;
+          cara = c.left + c.width * K.fx;
         fx.classList.add('anclada');
         fx.style.setProperty('--fl', l + 'px');
-        fx.style.setProperty('--ft', c.top + c.height * 0.24 + 'px');
+        fx.style.setProperty('--ft', c.top + c.height * K.fy + 'px');
         fx.style.setProperty('--fw', w + 'px');
         fx.style.setProperty('--fc', Math.max(36, Math.min(w - 36, cara - l)) + 'px');
       };
@@ -1308,7 +1313,7 @@
         if ($('lib').hidden) return;
         if (innerWidth <= 560) {
           // en el celu el dibujo es más grande que la pantalla y se corta a los costados
-          P.style.setProperty('--ih', Math.round((innerWidth * 1.22) / 1.328) + 'px');
+          P.style.setProperty('--ih', Math.round((innerWidth * 1.22) / K.r) + 'px');
           return;
         }
         const top = E.offsetTop + E.offsetHeight + 14,
@@ -1317,7 +1322,7 @@
             H * 0.64,
             640,
             H - top - 44,
-            Math.min(innerWidth * (innerWidth <= 560 ? 1 : 0.92), 760) / 1.328,
+            Math.min(innerWidth * (innerWidth <= 560 ? 1 : 0.92), 760) / K.r,
           );
         P.style.setProperty('--ih', Math.max(140, h) + 'px');
       };

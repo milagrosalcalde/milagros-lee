@@ -269,7 +269,7 @@ html.desliza::view-transition-new(root) {
   left: 0;
   width: 0;
   border-radius: 12px;
-  background: #ef2790;
+  background: var(--acento, #ef2790);
   opacity: 0;
   transition:
     left 0.6s cubic-bezier(0.5, 0, 0, 1),
@@ -307,7 +307,7 @@ html.desliza::view-transition-new(root) {
   display: none;
 }
 button.lyc:hover {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 .barra.clara .lyc {
   background: #ffffff8c;
@@ -463,7 +463,7 @@ button.lyc:hover {
 }
 .barra button.lyc:hover,
 .barra button.lyc:focus-visible {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
   box-shadow: none;
 }
 .barra.clara button.lyc:hover,
@@ -718,7 +718,7 @@ button.lyc:hover {
   white-space: nowrap;
 }
 .lks a:hover {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 .lks a[aria-current='page'] {
   background: var(--pink);
@@ -938,7 +938,7 @@ button.lyc:hover {
 }
 .portada #cu #li:hover {
   color: var(--ink);
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 .portada #cu .vr {
   text-decoration: none;
@@ -1057,7 +1057,7 @@ button.lyc:hover {
 }
 .bn #lu:hover,
 .bn .fi.ab #lu {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 .bn .fi input {
   min-height: 44px;
@@ -1115,17 +1115,17 @@ button.lyc:hover {
   background: var(--paper);
 }
 .top .fb {
-  background: #ffe9f1;
+  background: color-mix(in srgb, var(--pink) 28%, #fff);
 }
 #lu,
 #nb,
 .fi input {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 #lu:hover,
 .fi.ab #lu,
 #nb:hover {
-  background: #ffcfe1;
+  background: color-mix(in srgb, var(--pink) 68%, #fff);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ht span {
@@ -1317,7 +1317,7 @@ button.lyc:hover {
 }
 #lu:hover,
 .fi.ab #lu {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 .fi:not(.ab) input {
   flex: 0 0 0;
@@ -1353,7 +1353,7 @@ button.lyc:hover {
   white-space: nowrap;
 }
 #nb:hover {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 #el {
   min-height: 48px;
@@ -1417,7 +1417,7 @@ button.lyc:hover {
   translate: 0 0.05em;
 }
 .bk2:hover {
-  background: #ffe3ee;
+  background: color-mix(in srgb, var(--pink) 38%, #fff);
 }
 .bk2.si {
   background: var(--b);
@@ -2089,7 +2089,7 @@ button.lyc:hover {
   min-height: 1em;
 }
 .ms .pi i {
-  background: #ef2790;
+  background: var(--acento, #ef2790);
 }
 @media (max-width: 980px) {
   .ng {
@@ -2268,7 +2268,7 @@ button.lyc:hover {
   }
 }
 .nu {
-  background: #bad9f3 !important;
+  background: var(--pink) !important;
   padding: 0 !important;
   min-height: 100vh;
   overflow-x: clip;
@@ -2280,7 +2280,7 @@ button.lyc:hover {
   display: grid !important;
   justify-items: center;
   gap: 14px;
-  background: #bad9f3;
+  background: var(--pink);
   box-shadow: none !important;
   margin: 0 !important;
   padding: calc(var(--barra) + clamp(18px, 4vh, 44px)) 16px calc(44px + clamp(26px, 5vh, 56px)) !important;
@@ -2339,8 +2339,9 @@ button.lyc:hover {
   transform-box: view-box;
 }
 .libros .lb-blob path {
-  fill: #fffdf9;
-  fill-opacity: 0.55;
+  /* el cielo queda celeste con cualquier paleta, como en la biblioteca */
+  fill: #bcdff7;
+  fill-opacity: 1;
 }
 .libros .lb-nb path {
   fill: #fff;
@@ -2521,7 +2522,7 @@ button.lyc:hover {
   background: #616abc;
 }
 .mundo .ms .pi i {
-  background: #ef2790;
+  background: var(--acento, #ef2790);
 }
 .modo {
   display: inline-flex;
@@ -2574,7 +2575,7 @@ button.lyc:hover {
   width: 22px;
   height: 30px;
   margin-left: -9px;
-  background: #ef2790;
+  background: var(--acento, #ef2790);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
   transform: translateY(calc(var(--avance, 0) * 1px));
 }
@@ -2658,7 +2659,7 @@ button.lyc:hover {
   color: #616abc;
 }
 .dec .d1 {
-  color: #ef2790;
+  color: var(--acento, #ef2790);
   font-size: 10px;
 }
 .dec .d2 {
@@ -2757,7 +2758,7 @@ button.lyc:hover {
 }
 .barras .pi i,
 .barras [aria-pressed='true'] i {
-  background: #ef2790;
+  background: var(--acento, #ef2790);
 }
 .barras button:hover:not(:disabled) i {
   background: #3b3268;
@@ -2799,7 +2800,7 @@ button.lyc:hover {
   transition: width 0.8s cubic-bezier(0.3, 1.2, 0.5, 1);
 }
 .filas .pi i {
-  background: #ef2790;
+  background: var(--acento, #ef2790);
 }
 .filas .st {
   white-space: nowrap;
@@ -3037,7 +3038,7 @@ button.lyc:hover {
   border-radius: 50%;
   display: grid !important;
   place-items: center;
-  color: #ef2790;
+  color: var(--acento, #ef2790);
   box-shadow: 0 6px 16px -6px #3b326888;
 }
 .sen svg {
@@ -3045,7 +3046,7 @@ button.lyc:hover {
   height: 22px;
 }
 .riel::before {
-  background: #ef2790 !important;
+  background: var(--acento, #ef2790) !important;
 }
 .dec {
   display: none;
@@ -3401,7 +3402,7 @@ blockquote,
 
 /* ===== Página de libro editorial ===== */
 #fc {
-  background: color-mix(in srgb, var(--k, #ffb8d9) 24%, #fffdf9);
+  background: color-mix(in srgb, var(--k, var(--pink)) 24%, #fffdf9);
   min-height: 100vh;
 }
 .ceja {
@@ -3905,7 +3906,7 @@ blockquote,
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ef2790;
+  background: var(--acento, #ef2790);
   margin-right: 10px;
   vertical-align: 1px;
   animation: late 1.6s ease-in-out infinite;
@@ -3947,7 +3948,7 @@ blockquote,
   right: 16%;
   width: 16px;
   height: calc(14% + var(--pc) * 0.7%);
-  background: #ef2790;
+  background: var(--acento, #ef2790);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
   transition: height 0.8s cubic-bezier(0.3, 1.2, 0.5, 1);
   z-index: 2;
@@ -4270,7 +4271,7 @@ blockquote,
 }
 
 .sh:not(.olv) .ar {
-  background: #6b62a3;
+  background: var(--flecha, #6b62a3);
   transition:
     background 0.2s,
     translate 0.2s;
