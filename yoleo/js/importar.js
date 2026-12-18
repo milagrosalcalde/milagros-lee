@@ -248,7 +248,57 @@
   function ponerPersonaje(cfg) {
     const actual = ilu.querySelector('.chica');
     if ((actual.dataset.p || 'chica') == quien(cfg.p)) return;
-    actual.replaceWith(original[quien(cfg.p)].cloneNode(true));
+    const k = quien(cfg.p),
+      nuevo = original[k].cloneNode(true);
+    actual.replaceWith(nuevo);
+    caraAvatar(nuevo, k, CARA[k].av, CARA[k].dx);
+  }
+
+  // la cara del personaje para los avatares redondos (botón "Una frase" y Mis números): <use href="#cuerpo">
+  function caraAvatar(svg, k, av = 1, dx = 0) {
+    document.querySelectorAll('#cuerpo').forEach((e) => e.removeAttribute('id'));
+    svg.querySelector('.cu').id = 'cuerpo';
+    let vb = '595 -12 220 220';
+    if (k != 'chica') {
+      const caja = document.createElement('div');
+      caja.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;visibility:hidden';
+      const c = svg.cloneNode(true);
+      c.querySelector('#cuerpo')?.removeAttribute('id');
+      caja.append(c);
+      document.body.append(caja);
+      const cu = c.querySelector('.cu');
+      let x0 = Infinity,
+        y0 = Infinity,
+        x1 = -Infinity,
+        y1 = -Infinity;
+      cu.querySelectorAll('.cab').forEach((g) => {
+        let m = new DOMMatrix();
+        for (let e = g; e && e != cu; e = e.parentNode) {
+          const t = e.transform?.baseVal?.consolidate();
+          if (t) m = DOMMatrix.fromMatrix(t.matrix).multiply(m);
+        }
+        const b = g.getBBox();
+        [
+          [b.x, b.y],
+          [b.x + b.width, b.y + b.height],
+        ].forEach(([x, y]) => {
+          const p = new DOMPoint(x, y).matrixTransform(m);
+          x0 = Math.min(x0, p.x);
+          y0 = Math.min(y0, p.y);
+          x1 = Math.max(x1, p.x);
+          y1 = Math.max(y1, p.y);
+        });
+      });
+      caja.remove();
+      if (isFinite(x0)) {
+        const lado = (y1 - y0) * 1.3 * av;
+        vb = [(x0 + x1) / 2 - lado / 2 + dx * lado, y0 - lado * 0.08, lado, lado]
+          .map((v) => +v.toFixed(1))
+          .join(' ');
+      }
+    }
+    window.CUERPO_VB = vb;
+    document.querySelectorAll('use[href="#cuerpo"]').forEach((u) => u.parentNode.setAttribute('viewBox', vb));
   }
 
   /* ---------- CSV ---------- */
@@ -646,6 +696,7 @@
     if (!v.firstChild || v.firstChild.dataset.p != quien(c.p)) {
       v.innerHTML = '';
       const svg = original[quien(c.p)].cloneNode(true);
+      svg.querySelector('#cuerpo')?.removeAttribute('id');
       svg.removeAttribute('role');
       v.append(svg);
       // un redondel con la cara: recorta el dibujo alrededor de la cabeza

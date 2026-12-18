@@ -111,8 +111,8 @@
   const CARA = {
     chica: { bx: 0.61, by: 0.05, fy: 0.24, fx: 0.5, r: 1268.54 / 955.49 },
     chico: { bx: 0.605, by: 0.05, fy: 0.22, fx: 0.55, r: 964.54 / 730.87 },
-    c: { bx: 0.43, by: 0.07, fy: 0.2, fx: 0.367, r: 1268.54 / 955.49 },
-    d: { bx: 0.675, by: 0.078, fy: 0.208, fx: 0.598, r: 1268.54 / 955.49 },
+    c: { bx: 0.43, by: 0.07, fy: 0.2, fx: 0.367, r: 1268.54 / 955.49, av: 0.6, dx: -0.1 },
+    d: { bx: 0.675, by: 0.078, fy: 0.208, fx: 0.598, r: 1268.54 / 955.49, av: 0.6, dx: 0.12 },
   };
   const OPCIONES = [
     ['chica', 'A'],
@@ -232,7 +232,58 @@
   }
   let cfg = lee();
   const p0 = quien(cfg.p);
-  if (p0 != 'chica') portada.replaceWith(original[p0].cloneNode(true));
+
+  // la cara del personaje para los avatares redondos (botón "Una frase" y Mis números): <use href="#cuerpo">
+  function caraAvatar(svg, k, av = 1, dx = 0) {
+    document.querySelectorAll('#cuerpo').forEach((e) => e.removeAttribute('id'));
+    svg.querySelector('.cu').id = 'cuerpo';
+    let vb = '595 -12 220 220';
+    if (k != 'chica') {
+      const caja = document.createElement('div');
+      caja.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;visibility:hidden';
+      const c = svg.cloneNode(true);
+      c.querySelector('#cuerpo')?.removeAttribute('id');
+      caja.append(c);
+      document.body.append(caja);
+      const cu = c.querySelector('.cu');
+      let x0 = Infinity,
+        y0 = Infinity,
+        x1 = -Infinity,
+        y1 = -Infinity;
+      cu.querySelectorAll('.cab').forEach((g) => {
+        let m = new DOMMatrix();
+        for (let e = g; e && e != cu; e = e.parentNode) {
+          const t = e.transform?.baseVal?.consolidate();
+          if (t) m = DOMMatrix.fromMatrix(t.matrix).multiply(m);
+        }
+        const b = g.getBBox();
+        [
+          [b.x, b.y],
+          [b.x + b.width, b.y + b.height],
+        ].forEach(([x, y]) => {
+          const p = new DOMPoint(x, y).matrixTransform(m);
+          x0 = Math.min(x0, p.x);
+          y0 = Math.min(y0, p.y);
+          x1 = Math.max(x1, p.x);
+          y1 = Math.max(y1, p.y);
+        });
+      });
+      caja.remove();
+      if (isFinite(x0)) {
+        const lado = (y1 - y0) * 1.3 * av;
+        vb = [(x0 + x1) / 2 - lado / 2 + dx * lado, y0 - lado * 0.08, lado, lado]
+          .map((v) => +v.toFixed(1))
+          .join(' ');
+      }
+    }
+    window.CUERPO_VB = vb;
+    document.querySelectorAll('use[href="#cuerpo"]').forEach((u) => u.parentNode.setAttribute('viewBox', vb));
+  }
+  if (p0 != 'chica') {
+    const nuevo = original[p0].cloneNode(true);
+    portada.replaceWith(nuevo);
+    caraAvatar(nuevo, p0, CARA[p0].av, CARA[p0].dx);
+  }
   window.YOLEO_CARA = CARA[p0];
   aplicar(cfg);
 

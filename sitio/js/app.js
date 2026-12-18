@@ -584,7 +584,7 @@
       }
       // cierre
       caps.push(
-        `<section class="cap fin" style="--bg:var(--cfin, #bad9f3);--z:${cn + 1}"><div class="ctx"><span class="finav"><svg viewBox="595 -12 220 220" aria-hidden="true"><use href="#cuerpo"/></svg></span><h2 class="cf">¿Y ${em('ahora')}?</h2><p class="cs">El próximo capítulo está en la pila.</p><div class="fin-b"><a class="vr" href="#biblioteca">Ir a la biblioteca</a><button class="vr2" data-modo="compacto">Ver todo junto</button></div></div></section>`,
+        `<section class="cap fin" style="--bg:var(--cfin, #bad9f3);--z:${cn + 1}"><div class="ctx"><span class="finav"><svg viewBox="${window.CUERPO_VB || '595 -12 220 220'}" aria-hidden="true"><use href="#cuerpo"/></svg></span><h2 class="cf">¿Y ${em('ahora')}?</h2><p class="cs">El próximo capítulo está en la pila.</p><div class="fin-b"><a class="vr" href="#biblioteca">Ir a la biblioteca</a><button class="vr2" data-modo="compacto">Ver todo junto</button></div></div></section>`,
       );
       return `<section class="nu mundo" id="nu" aria-labelledby="nut">${hdr}<div class="nx vj"><div class="riel" aria-hidden="true"><span class="sen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 6.5v13"/></svg></span></div>${caps.join('')}</div></section>`;
     }
@@ -601,7 +601,7 @@
         .join('');
       $('sv').innerHTML =
         h ||
-        '<p class="no"><span class="noav"><svg viewBox="595 -12 220 220" aria-hidden="true"><use href="#cuerpo"/></svg></span>No hay ninguno así. Todavía.</p>';
+        `<p class="no"><span class="noav"><svg viewBox="${window.CUERPO_VB || '595 -12 220 220'}" aria-hidden="true"><use href="#cuerpo"/></svg></span>No hay ninguno así. Todavía.</p>`;
       requestAnimationFrame(flechas);
       frase();
     }
