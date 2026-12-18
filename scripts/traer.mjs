@@ -2,6 +2,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import sharp from 'sharp';
 import { etiquetar, todos } from './moods.mjs';
+import { pastilla } from './pastilla.mjs';
 
 const URL_API = process.env.HARDCOVER_URL || 'https://api.hardcover.app/v1/graphql';
 const token = (process.env.HARDCOVER_TOKEN || '').trim().replace(/^Bearer\s+/i, '');
@@ -126,7 +127,8 @@ for (const u of user_books) {
   const w = limpiar(u.review_raw);
   if (w.length || b?.w) l.w = w.length ? w : b.w;
   if (u.review_has_spoilers || b?.x) l.x = 1;
-  const v = buscar(stickers, t) || b?.v;
+  // la pastilla: la escrita a mano en datos/stickers.json, la de Goodreads, o una frase corta de la reseña
+  const v = buscar(stickers, t) || b?.v || pastilla(l.w);
   if (v) l.v = v;
   salida.push(l);
   if (!b) console.log('Libro nuevo:', t);
