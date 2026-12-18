@@ -55,6 +55,9 @@ jobs:
           elif [ -s sitio/libros.json ]; then
             cp sitio/libros.json _site/ && cp -r sitio/tapas _site/ 2>/dev/null || true
           fi
+          # cada publicación lleva su número de versión, para que el navegador no use estilos ni código viejos
+          v=${GITHUB_SHA::7}
+          find _site -name index.html -exec sed -i -E "s#((href|src)=\"(css|js)/[^\"?]+)\"#\1?v=$v\"#g" {} +
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - uses: actions/deploy-pages@v4

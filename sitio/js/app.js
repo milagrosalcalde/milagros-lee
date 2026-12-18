@@ -1,5 +1,5 @@
 {
-  fetch('libros.json')
+  fetch('libros.json', { cache: 'no-cache' })
     .then((r) => {
       if (!r.ok) throw r.status;
       return r.json();
