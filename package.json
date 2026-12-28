@@ -2,7 +2,7 @@
   "name": "milagros-lee",
   "version": "1.0.0",
   "private": true,
-  "description": "Mi biblioteca personal de lectura, con datos de Hardcover que se actualizan solos.",
+  "description": "Yo leo: armá tu biblioteca de lectura con Goodreads o Hardcover. Incluye Milagros lee, mi biblioteca personal.",
   "author": "Milagros Alcalde",
   "license": "MIT",
   "homepage": "https://milagrosalcalde.github.io/milagros-lee/",
@@ -16,7 +16,8 @@
   },
   "scripts": {
     "traer": "node scripts/traer.mjs",
-    "ver": "npx --yes serve sitio"
+    "armar": "bash scripts/armar.sh",
+    "ver": "bash scripts/armar.sh && npx --yes serve _site"
   },
   "dependencies": {
     "sharp": "^0.33.5"

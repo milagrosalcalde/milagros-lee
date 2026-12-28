@@ -24,7 +24,7 @@ jobs:
       - name: Vaciar la copia de la plantilla
         if: env.ORIGINAL != 'true' && hashFiles('datos/.copia') == ''
         run: |
-          rm -rf sitio/tapas sitio/libros.json
+          rm -rf milagros/tapas milagros/libros.json
           git rm -rq --ignore-unmatch docs
           echo '[]' > datos/goodreads.json
           for f in stickers sinopsis moods alias; do echo '{}' > datos/$f.json; done
@@ -38,26 +38,15 @@ jobs:
         id: traer
         if: env.HARDCOVER_TOKEN != ''
         continue-on-error: true # si Hardcover falla, se publica lo último guardado
-        run: mkdir -p sitio/tapas && node scripts/traer.mjs
+        run: mkdir -p milagros/tapas && node scripts/traer.mjs
       - name: Guardar cambios
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A sitio datos
+          git add -A milagros datos
           git diff --cached --quiet || { git commit -m 'Actualizar biblioteca' && git push; }
-      # Original: Yo leo en la principal y la biblioteca de Milagros en /milagros/.
-      # Copia: la biblioteca de quien la copió en la principal (o la bienvenida, si todavía no tiene libros).
       - name: Armar el sitio
-        run: |
-          mkdir _site && cp -r yoleo/. _site/
-          if [ "$ORIGINAL" = true ]; then
-            cp -r sitio _site/milagros
-          elif [ -s sitio/libros.json ]; then
-            cp sitio/libros.json _site/ && cp -r sitio/tapas _site/ 2>/dev/null || true
-          fi
-          # cada publicación lleva su número de versión, para que el navegador no use estilos ni código viejos
-          v=${GITHUB_SHA::7}
-          find _site -name index.html -exec sed -i -E "s#((href|src)=\"(css|js)/[^\"?]+)\"#\1?v=$v\"#g" {} +
+        run: bash scripts/armar.sh
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - uses: actions/deploy-pages@v4

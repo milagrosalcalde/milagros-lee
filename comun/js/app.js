@@ -1,14 +1,18 @@
 {
-  fetch('libros.json', { cache: 'no-cache' })
-    .then((r) => {
-      if (!r.ok) throw r.status;
-      return r.json();
-    })
-    .then(inicio)
-    .catch(() => {
-      document.getElementById('sv').innerHTML =
-        '<p class="no">No se pudo cargar la biblioteca. Probá recargar.</p>';
-    });
+  // En Yo leo, importar.js arma los libros desde el archivo de cada persona y llama a arrancarBiblioteca.
+  // En Milagros lee, los libros vienen de libros.json, que se actualiza todos los días con Hardcover.
+  if (window.YOLEO) window.arrancarBiblioteca = (B) => inicio(B);
+  else
+    fetch('libros.json', { cache: 'no-cache' })
+      .then((r) => {
+        if (!r.ok) throw r.status;
+        return r.json();
+      })
+      .then(inicio)
+      .catch(() => {
+        document.getElementById('sv').innerHTML =
+          '<p class="no">No se pudo cargar la biblioteca. Probá recargar.</p>';
+      });
   function inicio(B) {
     const $ = (i) => document.getElementById(i),
       calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -242,7 +246,7 @@
       (!txt || norm(b.t + ' ' + b.a).includes(norm(txt)));
     // sin movimiento por más de OLVIDO días, un libro empezado baja a Olvidados
     // meta del desafío de cada año (cantidad de libros)
-    const DESAFIO = { 2026: 20 };
+    const DESAFIO = window.YOLEO ? window.YOLEO_DESAFIO || {} : { 2026: 20 };
     const OLVIDO = 30,
       vivo = (b) => Date.now() - new Date((b.u || b.e).replaceAll('/', '-') + 'T00:00') < OLVIDO * 864e5;
     const G = [
@@ -641,7 +645,7 @@
         ks
           .map((k) => {
             const n = cuantos(k, es);
-            return `<button data-k="${k}" aria-pressed="${k == act}" ${n || k == act ? '' : 'disabled'} title="En Hardcover: ${M[k][3]}" style="--b:${M[k][1]};--f:${M[k][2]}">${M[k][0]}<small>${n}</small></button>`;
+            return `<button data-k="${k}" aria-pressed="${k == act}" ${n || k == act ? '' : 'disabled'} title="${window.YOLEO ? 'Incluye' : 'En Hardcover'}: ${M[k][3]}" style="--b:${M[k][1]};--f:${M[k][2]}">${M[k][0]}<small>${n}</small></button>`;
           })
           .join('');
       $('mg').innerHTML = pin([...GEN], 'g', gen, 'De todo');

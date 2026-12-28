@@ -1,4 +1,4 @@
-// Trae la biblioteca de Hardcover y guarda libros y tapas en sitio/.
+// Trae la biblioteca de Hardcover y guarda libros y tapas en milagros/.
 import { readFile, writeFile, access } from 'node:fs/promises';
 import sharp from 'sharp';
 import { etiquetar, todos } from './moods.mjs';
@@ -64,7 +64,7 @@ const base = await leer('datos/goodreads.json'),
   alias = await leer('datos/alias.json');
 const buscar = (o, t) => Object.entries(o).find(([k]) => !k.startsWith('_') && norm(k) === norm(t))?.[1];
 const libres = new Set(base),
-  antes = new Map((await leer('sitio/libros.json').catch(() => [])).map((l) => [l.id, l]));
+  antes = new Map((await leer('milagros/libros.json').catch(() => [])).map((l) => [l.id, l]));
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Buenos_Aires' })
     .format(new Date())
     .replaceAll('-', '/'),
@@ -182,7 +182,7 @@ for (const [l, url] of tapas) {
   const f = `tapas/${l.id}.webp`;
   try {
     if (
-      !(await access('sitio/' + f).then(
+      !(await access('milagros/' + f).then(
         () => 1,
         () => 0,
       ))
@@ -196,16 +196,16 @@ for (const [l, url] of tapas) {
       await sharp(Buffer.from(await r.arrayBuffer()))
         .resize({ width: 480, withoutEnlargement: true })
         .webp({ quality: 80 })
-        .toFile('sitio/' + f);
+        .toFile('milagros/' + f);
       nuevas++;
     }
     l.img = f;
-    const c = await color('sitio/' + f);
+    const c = await color('milagros/' + f);
     if (c) l.o = c;
   } catch (e) {
     sin++;
     console.log('Sin tapa:', l.t, e.message);
   }
 }
-await writeFile('sitio/libros.json', JSON.stringify(salida, null, 0).replaceAll('},{', '},\n{') + '\n');
+await writeFile('milagros/libros.json', JSON.stringify(salida, null, 0).replaceAll('},{', '},\n{') + '\n');
 console.log(`${salida.length} libros, ${nuevas} tapas nuevas, ${sin} sin tapa.`);
