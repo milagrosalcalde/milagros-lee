@@ -20,7 +20,7 @@
 :root {
   color-scheme: light;
   --ink: #3b3268;
-  --pink: #ffc9e2;
+  --pink: #ffd9ea;
   --paper: #fffdf9;
 }
 * {
@@ -1538,7 +1538,7 @@ button.lyc:hover {
   flex: 0 0 clamp(188px, 18.6vw, 248px);
   scroll-snap-align: start;
   border-radius: 18px;
-  background: color-mix(in srgb, var(--k) 36%, #fff);
+  background: color-mix(in srgb, var(--k) 26%, #fff);
   padding: 10px 10px 14px;
   text-align: left;
   rotate: var(--g);
@@ -3126,7 +3126,7 @@ button.lyc:hover {
   }
 }
 #fc .bd {
-  background: color-mix(in srgb, var(--k) 46%, #fff);
+  background: color-mix(in srgb, var(--k) 34%, #fff);
   color: var(--ink);
   border-radius: 0 0 44px 44px;
   padding: 16px max(16px, 4vw) clamp(150px, 20vw, 230px);
@@ -3924,8 +3924,8 @@ blockquote,
 }
 .cd.an {
   /* Leyendo ahora: siempre un pastel, aunque la tapa tenga un color fuerte */
-  background: color-mix(in srgb, var(--k) 30%, #fffdf9) !important;
-  background: oklch(from var(--k) 0.91 min(c, 0.06) h) !important;
+  background: color-mix(in srgb, var(--k) 24%, #fffdf9) !important;
+  background: oklch(from var(--k) 0.93 min(c, 0.05) h) !important;
   color: var(--ink);
   display: grid !important;
   grid-template-columns: clamp(130px, 15vw, 190px) minmax(0, 1fr) clamp(200px, 22vw, 300px);

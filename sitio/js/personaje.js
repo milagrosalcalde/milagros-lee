@@ -9,7 +9,7 @@
     {
       id: 'chicle',
       n: 'Chicle',
-      fo: '#ffc9e2',
+      fo: '#ffd9ea',
       ro: '#f468bb',
       li: '#f5822f',
       pat: '#fab80b',
@@ -21,7 +21,7 @@
     {
       id: 'lavanda',
       n: 'Lavanda',
-      fo: '#e3d1f2',
+      fo: '#ece2f7',
       ro: '#f3be25',
       li: '#e4574a',
       pat: '#6d5fd0',
@@ -35,7 +35,7 @@
     {
       id: 'durazno',
       n: 'Durazno',
-      fo: '#ffd3b8',
+      fo: '#ffe1cf',
       ro: '#4fb39a',
       li: '#e4574a',
       pat: '#fab80b',
@@ -49,7 +49,7 @@
     {
       id: 'azul',
       n: 'Azul',
-      fo: '#fbe6a6',
+      fo: '#fdeec4',
       ro: '#4b8fe0',
       li: '#e4574a',
       pat: '#fab80b',
@@ -92,7 +92,7 @@
       '--cfin',
       ...[0, 1, 2, 3, 4, 5, 6].map((i) => '--c' + i),
     ].forEach((k) => (k in v ? r.setProperty(k, v[k]) : r.removeProperty(k)));
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', q ? q.fo : '#ffc9e2');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', q ? q.fo : '#ffd9ea');
   }
   // piel: [base, sombra, rubor]; pelo: [principal, reflejo]
   const PIELES = [
