@@ -365,14 +365,14 @@
   const sinSaga = (t) => t.replace(/\s*\([^()]*#[\d.]+\)\s*$/, '').trim() || t;
 
   function convertir(filas) {
-    if (!filas.length) throw new Error('El archivo está vacío.');
+    if (!filas.length) throw new Error('Este archivo está vacío. ¿Seguro que es el que bajaste?');
     const k = Object.keys(filas[0]);
     let tipo;
     if (k.includes('Exclusive Shelf') && k.includes('Book Id')) tipo = 'goodreads';
     else if (k.includes('Hardcover Book ID') && k.includes('Status')) tipo = 'hardcover';
     else
       throw new Error(
-        'No reconozco este archivo. Tiene que ser la exportación de Goodreads o de Hardcover, sin cambios.',
+        'Mmm, no reconozco este archivo. Tiene que ser el .csv que te da Goodreads o Hardcover, tal cual lo bajaste.',
       );
     const L = [];
     for (const f of filas) {
@@ -420,7 +420,7 @@
       if (!l.id) l.id = 1e9 + L.length;
       L.push(l);
     }
-    if (!L.length) throw new Error('No encontré libros leídos, pendientes ni en lectura en el archivo.');
+    if (!L.length) throw new Error('No encontré libros en este archivo. Fijate de exportar tu biblioteca completa.');
     return { tipo, L };
   }
 
@@ -600,22 +600,22 @@
     ).join(''));
   const COMO = {
     goodreads: [
-      'Entrá a <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener">goodreads.com/review/import</a> desde la compu.',
-      'Tocá <b>Export Library</b> y esperá a que aparezca el link.',
-      'Bajá el archivo .csv y subilo acá abajo.',
+      'Desde la compu, entrá a <a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener">goodreads.com/review/import</a>.',
+      'Tocá <b>Export Library</b> y esperá un ratito a que aparezca el link.',
+      'Bajá el archivo y subilo acá abajo. ¡Eso es todo!',
     ],
     hardcover: [
       'Entrá a <a href="https://hardcover.app/account/exports" target="_blank" rel="noopener">hardcover.app/account/exports</a>.',
-      'Tocá <b>Export</b>; en un rato te llega el archivo.',
-      'Bajá el .csv y subilo acá abajo.',
+      'Tocá <b>Export</b>. En unos minutos te llega el archivo.',
+      'Bajalo y subilo acá abajo. ¡Eso es todo!',
     ],
   };
   // tercera opción: copia propia en GitHub que se actualiza sola con el token personal de Hardcover
   COMO.github = [
-    'Entrá a <a href="https://github.com/milagrosalcalde/yo-leo" target="_blank" rel="noopener">github.com/milagrosalcalde/yo-leo</a> y tocá <b>Use this template</b> para crear tu copia.',
-    'En Hardcover, entrá a <a href="https://hardcover.app/account/api" target="_blank" rel="noopener">hardcover.app/account/api</a> y copiá tu token.',
-    'En tu copia: <b>Settings → Secrets and variables → Actions → New repository secret</b>. Nombre: <code>HARDCOVER_TOKEN</code>; valor: tu token.',
-    'En <b>Settings → Pages</b>, elegí <b>GitHub Actions</b>. Tu biblioteca se publica y se actualiza sola todos los días.',
+    'Entrá a <a href="https://github.com/milagrosalcalde/milagros-lee" target="_blank" rel="noopener">la plantilla en GitHub</a> y tocá <b>Use this template</b>: así creás tu propia copia.',
+    'En Hardcover, andá a <a href="https://hardcover.app/account/api" target="_blank" rel="noopener">hardcover.app/account/api</a> y copiá tu token. Es como una llave, así que no se lo pases a nadie.',
+    'En tu copia, entrá a <b>Settings → Secrets and variables → Actions → New repository secret</b>. Ponele de nombre <code>HARDCOVER_TOKEN</code> y pegá tu token.',
+    'En <b>Settings → Pages</b>, elegí <b>GitHub Actions</b>. Para poner tu nombre y tu personaje, editá <code>yoleo/config.json</code>. ¡Listo! Tu biblioteca se actualiza sola todos los días.',
   ];
   let archivo = null,
     guardado = null;
@@ -738,7 +738,7 @@
       form.querySelector(`input[name=f][value=${cfg.f}]`).checked = true;
       $('bvt').textContent = 'Cambiá tu biblioteca';
       $('bvok').textContent = 'Guardar cambios';
-      $('bvdt').innerHTML = '<b>Subí un archivo nuevo</b> para actualizar tus libros (opcional)';
+      $('bvdt').innerHTML = '¿Leíste algo nuevo? <b>Subí tu archivo otra vez</b> (si querés)';
       $('bvno').hidden = false;
     }
     bv.hidden = false;
@@ -768,7 +768,7 @@
     if (!f) return;
     archivo = f;
     drop.classList.add('listo');
-    $('bvdt').innerHTML = '<b></b> <span>listo para subir</span>';
+    $('bvdt').innerHTML = '<b></b> <span>¡listo!</span>';
     $('bvdt').querySelector('b').textContent = f.name;
     error('');
   }
@@ -785,11 +785,11 @@
     const c = cfgForm();
     if (c.f == 'github') return;
     if (!c.n) {
-      error('Contanos tu nombre para el título de la biblioteca.');
+      error('Falta tu nombre: es el que va en el título.');
       return $('bvn').focus();
     }
     if (!archivo && !guardado?.libros) {
-      error('Falta el archivo con tus libros.');
+      error('Falta subir tu archivo de libros.');
       return drop.focus();
     }
     error('');
@@ -813,16 +813,16 @@
             l.k = l.u;
           }
         });
-        pt.textContent = `Encontré ${L.length} libros. Buscando tapas y géneros…`;
+        pt.textContent = `¡Encontré ${L.length} libros! Ahora busco sus tapas…`;
         fallas = await completar(L, (n, t) => {
           pb.style.width = (n / t) * 100 + '%';
-          pt.textContent = `Buscando tapas y géneros: ${n} de ${t}`;
+          pt.textContent = `Buscando tapas: ${n} de ${t}`;
         });
         libros = L;
       } catch (err) {
         btn.disabled = false;
         $('bvprog').hidden = true;
-        return error(err.message || 'No pude leer el archivo.');
+        return error(err.message || 'No pude abrir el archivo. ¿Probás subirlo de nuevo?');
       }
     }
     const datos = { cfg: c, libros, cuando: hoy(), fallas };
@@ -852,12 +852,12 @@
     if (d.fallas && d.fallas >= d.libros.length / 2)
       $('sv').insertAdjacentHTML(
         'beforebegin',
-        '<p class="aviso">No pude conectarme a Open Library, así que tus libros tienen tapas dibujadas y sin géneros. Volvé a subir el archivo más tarde con el botón del lápiz.</p>',
+        '<p class="aviso">Esta vez no pude traer las tapas ni los géneros, así que por ahora tus libros tienen tapas dibujadas. Probá más tarde: tocá el lápiz y volvé a subir el archivo.</p>',
       );
     if (sinGuardar)
       $('sv').insertAdjacentHTML(
         'beforebegin',
-        '<p class="aviso">Este navegador no deja guardar: si recargás la página, vas a tener que subir el archivo otra vez.</p>',
+        '<p class="aviso">Ojo: este navegador no guarda tu biblioteca. Si recargás la página, vas a tener que subir el archivo de nuevo.</p>',
       );
     window.arrancarBiblioteca(d.libros.map((l) => ({ ...l, m: l.m || [] })));
   }

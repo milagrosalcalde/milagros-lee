@@ -15,7 +15,7 @@
 // Los links viejos a la biblioteca de Milagros (…/milagros-lee/#libro/…) siguen andando: ahora vive en milagros/.
 try {
   if (/^\/milagros-lee\/?$/.test(location.pathname) && location.hostname === 'milagrosalcalde.github.io' &&
-      location.hash.length > 1 && !localStorage.getItem('yoleo:v')) location.replace('milagros/' + location.hash);
+      location.hash.length > 1 && !localStorage.getItem('yoleo:v1')) location.replace('milagros/' + location.hash);
 } catch (e) {}
 </script>
 <link rel="preload" href="fuentes/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,18 +29,18 @@ try {
 <section id="bv" hidden aria-labelledby="bvt">
 <form id="bvform" novalidate>
 <div class="bvf">
-<header class="bvh"><p class="bvm"><span class="nom vacio"></span> <span class="ver">lee</span></p><h1 id="bvt">Armá tu biblioteca</h1><p class="bvi">Tu nombre, tu personaje y tus libros. Todo queda guardado solo en este navegador. <a href="https://milagrosalcalde.github.io/milagros-lee/milagros/">Mirá cómo queda la de Milagros →</a></p></header>
-<div class="paso"><label class="pt" for="bvn"><b>1</b>¿Cómo te llamás?</label><input id="bvn" name="n" maxlength="24" autocomplete="given-name" placeholder="Ej.: Ana" aria-describedby="bvna" required><p class="ay" id="bvna">Solo tu nombre de pila o un apodo: es el que va a ir delante de “lee”.</p></div>
-<fieldset class="paso"><legend class="pt"><b>2</b>Tus libros</legend><div class="seg fu" id="bvf"><label><input type="radio" name="f" value="goodreads" checked><span>Goodreads</span></label><label><input type="radio" name="f" value="hardcover"><span>Hardcover</span></label><label><input type="radio" name="f" value="github"><span><em class="lgo">Hardcover + </em>GitHub</span></label></div>
+<header class="bvh"><p class="bvm"><span class="nom vacio"></span> <span class="ver">lee</span></p><h1 id="bvt">Armá tu biblioteca</h1><p class="bvi">Elegí tu nombre, tu personaje y traé tus libros. Todo queda en tu navegador. <a href="https://milagrosalcalde.github.io/milagros-lee/milagros/">Espiá la de Milagros →</a></p></header>
+<div class="paso"><label class="pt" for="bvn"><b>1</b>¿Cómo te llamás?</label><input id="bvn" name="n" maxlength="24" autocomplete="given-name" placeholder="Ej.: Ana" aria-describedby="bvna" required><p class="ay" id="bvna">Con tu nombre o un apodo alcanza: es el que va antes de “lee”.</p></div>
+<fieldset class="paso"><legend class="pt"><b>2</b>¿Dónde anotás lo que leés?</legend><div class="seg fu" id="bvf"><label><input type="radio" name="f" value="goodreads" checked><span>Goodreads</span></label><label><input type="radio" name="f" value="hardcover"><span>Hardcover</span></label><label><input type="radio" name="f" value="github"><span><em class="lgo">Hardcover + </em>GitHub</span></label></div>
 <ol class="como" id="bvc"></ol>
-<div class="ghw"><div class="ghx"><p class="ght">Lo bueno de esta opción</p><ul><li><b>Tu propio link</b> para compartir.</li><li><b>Se actualiza sola,</b> sin subir archivos.</li><li><b>Géneros y moods</b> de Hardcover.</li></ul></div></div><label class="drop" id="bvd"><input type="file" id="bvarch" accept=".csv,text/csv"><span class="dt" id="bvdt"><b>Subí el archivo .csv</b> o arrastralo acá</span></label></fieldset>
+<div class="ghw"><div class="ghx"><p class="ght">¿Por qué elegir esta opción?</p><ul><li><b>Tenés tu propio link</b> para compartir.</li><li><b>Se actualiza sola</b> todos los días.</li><li><b>Usa tus géneros y moods</b> de Hardcover.</li></ul></div></div><label class="drop" id="bvd"><input type="file" id="bvarch" accept=".csv,text/csv"><span class="dt" id="bvdt"><b>Elegí tu archivo .csv</b> o soltalo acá</span></label></fieldset>
 <p class="err" id="bverr" role="alert" hidden></p>
-<div class="acc"><button type="submit" class="ir" id="bvok">Armar mi biblioteca</button><a class="ir" id="bvgh" href="https://github.com/milagrosalcalde/yo-leo" target="_blank" rel="noopener">Ir a la plantilla en GitHub</a><button type="button" class="vo" id="bvno" hidden>Cancelar</button></div>
-<div class="prog" id="bvprog" hidden><p id="bvpt">Leyendo tu archivo…</p><div class="bar"><i id="bvpb"></i></div></div>
+<div class="acc"><button type="submit" class="ir" id="bvok">Armar mi biblioteca</button><a class="ir" id="bvgh" href="https://github.com/milagrosalcalde/milagros-lee" target="_blank" rel="noopener">Ir a la plantilla en GitHub</a><button type="button" class="vo" id="bvno" hidden>Cancelar</button></div>
+<div class="prog" id="bvprog" hidden><p id="bvpt">Abriendo tu archivo…</p><div class="bar"><i id="bvpb"></i></div></div>
 </div>
 <div class="bvv">
-<fieldset class="paso per"><legend class="pt"><b>3</b>Tu personaje</legend><div class="bvav"><div class="bvdeco" id="bvdeco" aria-hidden="true"></div><div class="bvil" id="bvil" aria-hidden="true"></div></div><div class="seg" id="bvp"><label><input type="radio" name="p" value="chica" checked><span>Opción A</span></label><label><input type="radio" name="p" value="chico"><span>Opción B</span></label><label><input type="radio" name="p" value="c"><span>Opción C</span></label><label><input type="radio" name="p" value="d"><span>Opción D</span></label></div>
-<div class="tonos"><div><p class="sl">Tono de piel</p><div class="sw" id="bvpi"></div></div><div><p class="sl">Color de pelo</p><div class="sw" id="bvpe"></div></div></div><p class="sl">Paleta de colores</p><div class="pal" id="bvpa"></div></fieldset>
+<fieldset class="paso per"><legend class="pt"><b>3</b>Elegí tu personaje</legend><div class="bvav"><div class="bvdeco" id="bvdeco" aria-hidden="true"></div><div class="bvil" id="bvil" aria-hidden="true"></div></div><div class="seg" id="bvp"><label><input type="radio" name="p" value="chica" checked><span>Opción A</span></label><label><input type="radio" name="p" value="chico"><span>Opción B</span></label><label><input type="radio" name="p" value="c"><span>Opción C</span></label><label><input type="radio" name="p" value="d"><span>Opción D</span></label></div>
+<div class="tonos"><div><p class="sl">Tono de piel</p><div class="sw" id="bvpi"></div></div><div><p class="sl">Color de pelo</p><div class="sw" id="bvpe"></div></div></div><p class="sl">Colores</p><div class="pal" id="bvpa"></div></fieldset>
 </div>
 </form>
 </section>
