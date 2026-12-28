@@ -3923,7 +3923,9 @@ blockquote,
   }
 }
 .cd.an {
-  background: color-mix(in srgb, var(--k) 58%, #fffdf9) !important;
+  /* Leyendo ahora: siempre un pastel, aunque la tapa tenga un color fuerte */
+  background: color-mix(in srgb, var(--k) 30%, #fffdf9) !important;
+  background: oklch(from var(--k) 0.91 min(c, 0.06) h) !important;
   color: var(--ink);
   display: grid !important;
   grid-template-columns: clamp(130px, 15vw, 190px) minmax(0, 1fr) clamp(200px, 22vw, 300px);
